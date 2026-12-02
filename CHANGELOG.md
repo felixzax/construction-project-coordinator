@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.12.2 — 2026-12-02 (review build)
+
+- Clarified the existing Rebates & Incentives section with a New rebate action and an explicitly editable Type of rebate field.
+- Added rebate-specific labels for name, provider and estimated/approved/received amounts. Existing rebate records and custom types remain compatible; no schema change.
+
 ## 1.12.1 — 2026-11-21 (review build)
 
 - Added per-section sidebar color markers with presets, custom color picker and per-section/all-section reset.

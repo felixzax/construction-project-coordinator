@@ -81,7 +81,9 @@ class Form(QDialog):
   for widget in self.inputs.values():
    if isinstance(widget,QLineEdit): widget.textChanged.connect(self.schedule_draft)
    elif isinstance(widget,QTextEdit): widget.textChanged.connect(self.schedule_draft)
-   elif isinstance(widget,QComboBox): widget.currentIndexChanged.connect(self.schedule_draft)
+   elif isinstance(widget,QComboBox):
+    widget.currentIndexChanged.connect(self.schedule_draft)
+    if widget.isEditable():widget.editTextChanged.connect(self.schedule_draft)
    elif isinstance(widget,QCheckBox): widget.toggled.connect(self.schedule_draft)
    elif isinstance(widget,AnswerChecks):widget.changed.connect(self.schedule_draft)
  def schedule_draft(self,*args):

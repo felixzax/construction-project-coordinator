@@ -28,11 +28,11 @@ class ScopeUI:
     'Project Profile':'Residential, commercial or mixed use; key Yes/No decisions start Undecided. Record occupancy and site assumptions, then track detailed systems separately.',
     'Scope & Systems':'Coordinate stairs, trusses, elevators, kitchens, energy systems and other scope. Optional starter prompts are not a complete code checklist; verify requirements with your professionals and jurisdiction.',
     'Custom Information':'Add project-wide or system-specific fields with a type, value, unit and required flag. Blank required fields remain visible as missing.',
-    'Rebates & Incentives':'Track provider links, eligibility, required documents, deadlines and estimated/approved/received amounts. These records do not reduce budgets automatically.',
+    'Rebates & Incentives':'Add a rebate and type your own kind in Type of rebate (for example, solar, heat pump or utility equipment). Track provider links, eligibility, documents, deadlines and estimated/approved/received amounts. Rebates do not reduce budgets automatically.',
     'Change Orders':'Project-wide view of contract change orders. Only Approved changes adjust the related contract commitment. Attach supporting estimates, agreements and approvals.',
    }
    hint=QLabel(hints[title]);hint.setWordWrap(True);layout.addWidget(hint);bar=QHBoxLayout();layout.addLayout(bar)
-   self.button(bar,'+ New',lambda _,t=title:self.edit(t));self.button(bar,'Edit selected',lambda _,t=title:self.edit(t,True))
+   self.button(bar,'+ New rebate' if title=='Rebates & Incentives' else '+ New',lambda _,t=title:self.edit(t));self.button(bar,'Edit selected',lambda _,t=title:self.edit(t,True))
    if title=='Scope & Systems':
     self.button(bar,'Add standard prompts',self.add_scope_prompts);self.button(bar,'Add custom field',self.add_system_field);self.button(bar,'Hide / show selected items',self.toggle_scope_items)
     filters=QHBoxLayout();layout.addLayout(filters);self.scope_category=QComboBox();self.scope_category.addItems(['All categories',*CATEGORIES]);self.scope_category.currentTextChanged.connect(self.refresh);filters.addWidget(self.scope_category)
@@ -86,6 +86,11 @@ class ScopeUI:
    for key in ('category','system_type','unit','program_type','project_type'):
     widget=form.inputs.get(key)
     if isinstance(widget,QComboBox):widget.setEditable(True)
+   if table=='rebates':
+    widget=form.inputs['program_type'];widget.setInsertPolicy(QComboBox.NoInsert);widget.lineEdit().setPlaceholderText('Choose or type any rebate kind')
+    widget.setToolTip('Choose a suggestion or type your own rebate type; custom types are saved with this record.')
+    for key,label in {'title':'Rebate name','program_type':'Type of rebate','provider':'Provider / rebate program','estimated_amount':'Estimated rebate amount','approved_amount':'Approved rebate amount','received_amount':'Received rebate amount'}.items():
+     field=form.inputs[key];field.parentWidget().layout().labelForField(field).setText(label)
    form.persist=lambda values:self.store.save(table,values,row.get('id'));form.enable_draft(table,row.get('id'))
    if form.exec():self.refresh()
   self.guard(action)
