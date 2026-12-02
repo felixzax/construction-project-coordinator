@@ -122,7 +122,7 @@ jobs:
           if-no-files-found: error
       - uses: actions/download-artifact@v4
         with:
-          artifact-ids: ${{ steps.review-artifact.outputs.artifact-id }}
+          name: ConstructionProjectCoordinator-1.12.2-Windows-review
           path: downloaded-review
           merge-multiple: true
       - name: Verify the exact downloadable artifact
