@@ -70,3 +70,13 @@ Ordinary signed/stamped PDF, DOCX and text mentioning “password” were accept
 Verified results: **413/413 passed on Windows** (287.31 seconds) and **413/413 passed locally on Linux** (62.78 seconds), including four new color tests. Source smoke exited 0. [Successful Windows workflow](https://github.com/felixzax/construction-project-coordinator/actions/runs/44995013084) built commit `fe4b64a60a225561f242f792cffe958a98eeaf57`. Extracted ZIP, isolated native/offscreen executable checks and verification of the exact downloaded artifact all passed.
 
 [Download 1.12.1 Windows review ZIP](https://github.com/felixzax/construction-project-coordinator/actions/runs/44995013084/artifacts/14743129576) (GitHub sign-in may be required; expires February 20, 2027). Artifact SHA-256: `5bd89d6a563d3381e5bc8ff0be8d2149f91fb7b496605cdf2b5436b87d9a0911`. No schema change; schema remains 12. PR #1 remains draft.
+
+
+## 1.12.2 rebate entry
+
+The existing Rebates & Incentives section has a New rebate action, explicitly editable Type of rebate, and rebate-specific name/provider/amount labels. The full suite passed locally: **414 passed in 67.76 seconds**, source smoke exit 0. Windows: **414 passed in 352.35 seconds** at application commit `b6232312251db5c07a647e3cc5cafd6987ced27e`. The added UI test covers custom kinds, draft scheduling/recovery, save/edit/reopen, project filtering and CSV export. No schema changes; version remains 12. See `review/rebates/`.
+
+The first package attempt passed extracted-ZIP and isolated executable smoke checks, then GitHub download-artifact failed to locate the immediately uploaded artifact ID. This failure and retry are recorded in the review evidence; an uploaded artifact alone is not claimed fully verified.
+
+
+Final successful workflow: https://github.com/felixzax/construction-project-coordinator/actions/runs/46969521643 at `3c12f307ed1481df17a910bf81f348c662eacb1a`. **414 passed in 303.97 seconds on Windows**. Extracted ZIP, isolated native/offscreen executable, and exact downloaded artifact checks all passed. [Download 1.12.2 Windows ZIP](https://github.com/felixzax/construction-project-coordinator/actions/runs/46969521643/artifacts/15654463932). Artifact digest: `sha256:44d5a657cee7ac281155676c9dbbfbbffab9b9533bc508378cf629df6f251e83`. Name-based lookup resolved the download issue. PR #1 remains draft; no merge or formal GitHub Release.
