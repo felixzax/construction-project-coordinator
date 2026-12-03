@@ -52,7 +52,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         id: application
         with:
-          name: ConstructionProjectCoordinator-1.12.2-Windows
+          name: ConstructionProjectCoordinator-1.13.0-Windows
           path: release/*
           if-no-files-found: error
           retention-days: 90
@@ -116,13 +116,13 @@ jobs:
       - uses: actions/upload-artifact@v4
         id: review-artifact
         with:
-          name: ConstructionProjectCoordinator-1.12.2-Windows-review
+          name: ConstructionProjectCoordinator-1.13.0-Windows-review
           path: release/*
           retention-days: 90
           if-no-files-found: error
       - uses: actions/download-artifact@v4
         with:
-          name: ConstructionProjectCoordinator-1.12.2-Windows-review
+          name: ConstructionProjectCoordinator-1.13.0-Windows-review
           path: downloaded-review
           merge-multiple: true
       - name: Verify the exact downloadable artifact

@@ -49,6 +49,7 @@ class ComplianceStore:
       try:details=json.loads(value)
       except ValueError:details={}
       for k,v in details.items():
+       if k=='agency_contacts':v=[{key:c[key] for key in ('name','department','role','company','phone','email')} for c in self.city_agency_contacts(record.get('register_id') or record['id'])]
        if k.endswith('_id') or k in ('context_active','context_key','generated_charges','user_hidden'):continue
        if v not in ('',None):rows.append(dict(base,department={'Structural':'Structural Engineering','Civil':'Civil Engineering'}.get(details.get('seal_discipline'),details.get('seal_discipline') or base['department']) if k.startswith('seal_') else base['department'],field='Person Responsible for Seal' if k=='seal_person_name' else k.replace('_',' '),value=json.dumps(v,ensure_ascii=False) if isinstance(v,(dict,list)) else str(v)))
       continue

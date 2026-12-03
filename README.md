@@ -1,4 +1,4 @@
-# Construction Project Coordinator 1.12.2
+# Construction Project Coordinator 1.13.0
 
 A local Windows desktop workspace for construction and property development coordination, consultant disciplines, drawing registers, meetings and detailed bid estimates. Python 3.12, PySide6 and SQLite. No cloud subscription, email connection or account is required to use the app.
 
@@ -9,6 +9,14 @@ A local Windows desktop workspace for construction and property development coor
 GitHub may require sign-in. Extract the ZIP into a fresh folder and run `ConstructionProjectCoordinator.exe`. Python and a companion `_internal` folder are not required. The ZIP includes README, changelog and SHA-256 checksums. Artifacts expire after 90 days. The executable is unsigned, so Windows may show a reputation prompt.
 
 PR #1 remains a draft for review; a downloadable review artifact is not a merged/published GitHub Release. Windows tests must pass before the review packaging job runs. Check its successful smoke/manifest verification steps and VALIDATION.md before using a build. Back up the database and the documents folder before upgrading. Opening schema 11 creates a `.before-v1.12.0.sqlite3` safety copy; schema remains 12 for the regulatory features. Do not open a schema-12 database with an older executable.
+
+## Optional permit contacts and workspace windows
+
+In **Regulatory & Permits → City & County**, select a configured permit and expand **City / County Contacts**. It starts collapsed. Use **New contact** to enter a name, optional department, phone/email and directory details, or **Link contact** to reuse someone. **Edit contact** updates shared directory details; department is specific to this permit. **Unlink selected** removes only the permit association. Export the panel as CSV/DOCX. Unfinished contact forms use Recovery & Data. Directory changes appear anywhere that contact is used.
+
+At the top, **Jump to** or **Ctrl+K** navigates visible sections and tabs, including nested permit tabs. Hidden sections stay in Hidden sections. Below the light/dark control, turn **Separate windows: On**, choose a section and click **Open section window**. Each section has one live page; it can be minimized/maximized and edited independently while the main window stays available. Every window shares the main project selection, displayed in its title. Closing a section window docks it back. Turn the switch **Off** to return all sections to the original fixed workspace. The Jump to reset command also turns this mode off. Hiding a detached section returns its page to the main stack without deleting data.
+
+Only the mode preference is saved in appearance.ini. Windows reopen docked next launch; window positions are not persisted. This is an in-app desktop workspace, not multiple independent projects or app processes. Closing the main window docks/closes its section windows and uses the existing recovery snapshot flow.
 
 ## Rebates & Incentives
 

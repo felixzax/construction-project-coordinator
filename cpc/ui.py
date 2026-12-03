@@ -298,7 +298,10 @@ from .compliance_ui import ComplianceUI
 from .city_permit_ui import CityPermitUI
 from .regulatory_ui import RegulatoryUI
 
-class Window(WaterUI,ComplianceUI,CityPermitUI,RegulatoryUI,ThemeUI,WorkspaceUI,SidebarUI,ExportUI,RecoveryUI,ScopeUI,WorkOrderUI,ApprovalUI,FinanceUI,IssueUI,ReceiptUI,PermitUI,DevelopmentUI,BaseWindow):
+from .workspace_windows import WorkspaceWindowsUI
+from .agency_contacts import AgencyContactsUI
+
+class Window(WorkspaceWindowsUI,WaterUI,ComplianceUI,AgencyContactsUI,CityPermitUI,RegulatoryUI,ThemeUI,WorkspaceUI,SidebarUI,ExportUI,RecoveryUI,ScopeUI,WorkOrderUI,ApprovalUI,FinanceUI,IssueUI,ReceiptUI,PermitUI,DevelopmentUI,BaseWindow):
  pass
 
 def main():

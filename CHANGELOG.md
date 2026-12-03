@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.13.0 — 2026-12-03 (review build)
+
+- Added optional collapsed City / County Contacts per permit, with directory names, department, phone/email, editing, unlinking, CSV/DOCX exports and recoverable forms. No schema change.
+- Added top Jump to shortcuts (Ctrl+K) for visible sections and nested tabs.
+- Added a Separate windows switch below the theme control, section pop-out windows and return/reset to the fixed workspace. Windows share the selected project and live data.
+
 ## 1.12.2 — 2026-12-02 (review build)
 
 - Clarified the existing Rebates & Incentives section with a New rebate action and an explicitly editable Type of rebate field.

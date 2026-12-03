@@ -348,6 +348,18 @@ def smoke_test():
             write_docx(Path(folder)/'compliance.docx','Compliance',store.compliance_rows(reg_pid))
             if '105.14' not in store.report(reg_pid):
                 raise RuntimeError('Compliance report smoke check failed')
+            # Same live section moves between hosts; no second database connection.
+            page=window.workspace_pages['Tasks']
+            window.separate_windows.setChecked(True)
+            window.detach_section('Tasks')
+            app.processEvents()
+            if window.tables['Tasks'].window()!=window.section_windows['Tasks']['window']:
+                raise RuntimeError('Detached section smoke check failed')
+            window.separate_windows.setChecked(False)
+            if window.section_windows or window.stack.widget(window.navigation.index('Tasks')) is not page:
+                raise RuntimeError('Fixed workspace reset smoke check failed')
+            if window.agency_group.isChecked():
+                raise RuntimeError('Optional agency contacts must start collapsed')
             window.close()
             app.processEvents()
         finally:

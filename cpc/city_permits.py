@@ -22,6 +22,26 @@ def applicable_items(values):
  return [i for i in catalog()['items'] if i['jurisdiction']==values['jurisdiction_key'] and (not i['uses'] or values['occupancy_type'] in i['uses']) and (not i['works'] or values['work_type'] in i['works']) and values['permit_family'] in i['families']]
 
 class CityPermitStore:
+ def city_agency_contacts(self,register_id):
+  details=self.rows('SELECT * FROM reg_permit_details WHERE register_id=?',(register_id,))
+  links=metadata(details[0]).get('agency_contacts',[]) if details else []
+  rows=[]
+  for link in links if isinstance(links,list) else []:
+   if not isinstance(link,dict) or type(link.get('contact_id')) is not int:continue
+   contact=self.rows('SELECT * FROM contacts WHERE id=?',(link['contact_id'],))
+   if contact:rows.append(dict(contact[0],contact_id=contact[0]['id'],department=link.get('department','')))
+  return rows
+ def set_city_agency_contacts(self,register_id,contacts):
+  details=self.city_details(register_id)
+  if not isinstance(contacts,list):raise ValueError('Choose a list of agency contacts')
+  cleaned=[];seen=set()
+  for link in contacts:
+   if not isinstance(link,dict) or type(link.get('contact_id')) is not int or link['contact_id'] in seen or not self.rows('SELECT id FROM contacts WHERE id=?',(link['contact_id'],)):raise ValueError('Choose unique existing directory contacts')
+   department=link.get('department','')
+   if not isinstance(department,str):raise ValueError('Department must be text')
+   cleaned.append(dict(contact_id=link['contact_id'],department=department.strip()));seen.add(link['contact_id'])
+  config=metadata(details);config['agency_contacts']=cleaned
+  self.save('reg_permit_details',{'details_json':json.dumps(config)},details['id'])
  def _city_put(self,table,values,row_id=None):
   """Validated raw write inside the caller's single transaction (no nested commit)."""
   from .store import FIELDS
@@ -54,6 +74,8 @@ class CityPermitStore:
     if any(data[k]!=old[k] for k in CONTEXT_FIELDS):raise ValueError('Use the confirmed jurisdiction/template swap workflow')
    if int(data.get('cycle_no',1))<1:raise ValueError('Cycle number must be positive')
    self.validate_city_limits(metadata(data).get('file_limits_mb',{}))
+   links=metadata(data).get('agency_contacts',[])
+   if not isinstance(links,list) or any(not isinstance(link,dict) or type(link.get('contact_id')) is not int or not isinstance(link.get('department',''),str) for link in links):raise ValueError('Invalid City / County contact links')
   if table=='reg_review_cycles':
    context=metadata(data);context.setdefault('jurisdiction_key',self.city_details(data['register_id'])['jurisdiction_key']);data['details_json']=json.dumps(context)
    try:n=int(data.get('cycle_no',1))
