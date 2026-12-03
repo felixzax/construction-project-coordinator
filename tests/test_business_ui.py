@@ -73,3 +73,10 @@ def test_handoff_preview_is_human_readable_and_names_original_files(window,tmp_p
   assert 'record_fingerprints' not in text and 'database.sqlite3' not in text
   dialog.accept();return dialog.result()
  monkeypatch.setattr(QDialog,'exec',inspect);assert w.package_dialog(manifest)
+
+def test_file_menu_keeps_handoff_actions_available_when_section_hidden(window,monkeypatch):
+ w=window;w.hide_sidebar_section('Project Handoff');calls=[]
+ monkeypatch.setattr(w,'export_project_package',lambda:calls.append('export'));monkeypatch.setattr(w,'open_project_package',lambda:calls.append('open'))
+ actions=w.handoff_file_menu.actions();assert actions[0].shortcut().toString()=='Ctrl+O' and actions[1].shortcut().toString()=='Ctrl+Shift+S'
+ actions[0].trigger();actions[1].trigger();assert calls==['open','export']
+ actions[2].trigger();assert not w.nav_item('Project Handoff').isHidden() and w.current=='Project Handoff'

@@ -3,7 +3,7 @@ from datetime import date
 from pathlib import Path
 import json,os,shutil,subprocess,sys,tempfile,uuid
 from PySide6.QtCore import QStandardPaths
-from PySide6.QtGui import QGuiApplication
+from PySide6.QtGui import QGuiApplication,QAction,QKeySequence
 from PySide6.QtWidgets import QWidget,QVBoxLayout,QHBoxLayout,QLabel,QLineEdit,QTabWidget,QToolButton,QMenu,QAbstractItemView,QCheckBox,QFileDialog,QDialog,QDialogButtonBox,QTextBrowser,QMessageBox
 from .table import DataTable
 from .business import BUSINESS_FIELDS
@@ -23,12 +23,20 @@ Menu names vary between Outlook versions. Screenshots and hashes help organize r
 class BusinessUI:
  def __init__(self,*args,**kwargs):
   super().__init__(*args,**kwargs)
+  self.handoff_file_menu=QMenu('File',self)
+  actions=self.menuBar().actions()
+  if actions:self.menuBar().insertMenu(actions[0],self.handoff_file_menu)
+  else:self.menuBar().addMenu(self.handoff_file_menu)
+  for title,shortcut,callback in [('Open project package…','Ctrl+O',lambda:self.open_project_package()),('Export selected project package…','Ctrl+Shift+S',lambda:self.export_project_package()),('Project handoff workspace','',lambda:self.reveal_section('Project Handoff'))]:
+   action=QAction(title,self);action.triggered.connect(callback)
+   if shortcut:action.setShortcut(QKeySequence(shortcut))
+   self.handoff_file_menu.addAction(action)
   menu=self.menuBar().addMenu('Help');menu.addAction('About Construction Project Coordinator',lambda:QMessageBox.about(self,'Construction Project Coordinator — Haluvo LLC','Publisher: Haluvo LLC\nLocal project coordination, financial review and project handoffs.\nNo bank transfers, live email connection or automatic conflict merge.\nPackages and local data are not encrypted.'))
   origin=self.store.path.parent/'handoff-origin.json'
   if origin.is_file():
    metadata=json.loads(origin.read_text());index=self.project_filter.findData(metadata['project_id'])
    if index>=0:self.project_filter.setCurrentIndex(index)
-   self.setWindowTitle('[Working copy] '+self.windowTitle());banner=QLabel('Working copy — edits are saved here. Export an updated .cpcpack to send them back; the received package is unchanged.');banner.setWordWrap(True);self.project_controls.parentWidget().layout().insertWidget(0,banner)
+   self.setWindowTitle('[Working copy] '+self.windowTitle());banner=QLabel('Working copy — edits save here. Use File → Export selected project package to send them back; the received package is unchanged.');banner.setWordWrap(True);self.project_controls.parentWidget().layout().insertWidget(0,banner)
  def build_page(self,title):
   if title not in ('Financial Controls','Contractor Assignments','Email Evidence','Project Handoff'):return super().build_page(title)
   page=QWidget();layout=QVBoxLayout(page);heading=QLabel(title);heading.setObjectName('heading');layout.addWidget(heading)
