@@ -90,3 +90,13 @@ Schema remains 12: no new tables or columns. Per-permit agency links/departments
 
 
 Windows verification: **420 passed in 431.21 seconds**. [Successful workflow](https://github.com/felixzax/construction-project-coordinator/actions/runs/47193073411) at `e5fa847e1129319b338d4e7319d2234f6aa22ff6`. Extracted ZIP, isolated offscreen/native executable checks and exact downloaded artifact checks all passed. [Download 1.13.0 Windows ZIP](https://github.com/felixzax/construction-project-coordinator/actions/runs/47193073411/artifacts/15769701394); digest `sha256:7df4384415a2e1f6218db0b11b53111c8abc06067f91aecca995319937aa916c`. No merge or formal GitHub Release; PR #1 stays draft.
+
+
+## 1.14.0 branded installer, proposals and automatic section windows
+
+Three additional tests plus all 420 previous tests cover logo/ICO/wizard assets, mouse-driven window modes, theme button consistency, proposals CRUD/files/CSV/DOCX/recovery and rebate visibility. Installer lifecycle/native-executable checks run on Windows after the suite. No schema changes. Logs and installer-validation.json are in review/installer/.
+
+
+Final successful workflow: [https://github.com/felixzax/construction-project-coordinator/actions/runs/47201634959](https://github.com/felixzax/construction-project-coordinator/actions/runs/47201634959), tested commit `e846fadfa4a410ca8000393bf45a65aa8598dc83`. **423 Windows tests passed in 319.03 seconds**; local 423 passed in 83.89 seconds and source smoke exited 0. The executable and installer compiled, portable extraction/native/offscreen checks passed, and Setup installed, upgraded, launched, uninstalled and preserved the fictional data probes. Both exact downloaded artifacts passed repeated checks in the downstream verification job. Node 20 action warnings were eliminated by the verified Node 24 action versions.
+
+[Installer ZIP](https://github.com/felixzax/construction-project-coordinator/actions/runs/47201634959/artifacts/15773472733) · [Portable ZIP](https://github.com/felixzax/construction-project-coordinator/actions/runs/47201634959/artifacts/15773662232). Setup executable SHA-256: `9bdb1d6b3eba5ce5ca23508100baa722e6be48191a9b82ebebc15856cfd93ff1`. Installer artifact ZIP SHA-256: `284ef58dbaddfeea5f366a45fc2305ee5d4a3e4200af4581fa96b2810fabd6c1`. Installer remains unsigned; publisher identity/Windows reputation is not established by branding. No merge or formal GitHub Release; PR #1 remains draft.

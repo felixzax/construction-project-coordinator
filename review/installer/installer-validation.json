@@ -1,0 +1,14 @@
+{
+  "version": "1.14.0",
+  "installer": "ConstructionProjectCoordinator-1.14.0-Setup.exe",
+  "sha256": "9bdb1d6b3eba5ce5ca23508100baa722e6be48191a9b82ebebc15856cfd93ff1",
+  "silent_install": true,
+  "upgrade": true,
+  "start_menu_shortcut": true,
+  "icon_and_version_resources": true,
+  "isolated_offscreen_smoke": true,
+  "isolated_native_windows_smoke": true,
+  "uninstall": true,
+  "project_database_documents_backups_preserved": true,
+  "unsigned": true
+}

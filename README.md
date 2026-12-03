@@ -4,9 +4,11 @@ A local Windows desktop workspace for construction and property development coor
 
 ## Download and run
 
-[Download the verified 1.13.0 Windows review ZIP](https://github.com/felixzax/construction-project-coordinator/actions/runs/47193073411/artifacts/15769701394). All 420 Windows tests and packaged/downloaded executable checks passed. [Successful workflow](https://github.com/felixzax/construction-project-coordinator/actions/runs/47193073411).
+[Download the Windows installer ZIP](https://github.com/felixzax/construction-project-coordinator/actions/runs/47201634959/artifacts/15773472733) · [Portable ZIP](https://github.com/felixzax/construction-project-coordinator/actions/runs/47201634959/artifacts/15773662232) · [Successful Windows build](https://github.com/felixzax/construction-project-coordinator/actions/runs/47201634959)
 
-GitHub may require sign-in. Extract the ZIP into a fresh folder and run `ConstructionProjectCoordinator.exe`. Python and a companion `_internal` folder are not required. The ZIP includes README, changelog and SHA-256 checksums. Artifacts expire after 90 days. The executable is unsigned, so Windows may show a reputation prompt.
+For installation, download the installer artifact, extract the ZIP, then run **ConstructionProjectCoordinator-1.14.0-Setup.exe** on Windows. GitHub may require sign-in. Setup includes the app and requires no separate Python installation or administrator account. All 423 Windows tests, installed-app lifecycle checks and exact downloaded artifact checks passed. The installer is unsigned; Windows may show an unknown-publisher/reputation prompt. Artifacts expire after 90 days.
+
+The portable alternative contains ConstructionProjectCoordinator.exe, README, changelog and checksums. Extract it into a fresh folder before launching. Do not copy over an older folder build.
 
 PR #1 remains a draft for review; a downloadable review artifact is not a merged/published GitHub Release. Windows tests must pass before the review packaging job runs. Check its successful smoke/manifest verification steps and VALIDATION.md before using a build. Back up the database and the documents folder before upgrading. Opening schema 11 creates a `.before-v1.12.0.sqlite3` safety copy; schema remains 12 for the regulatory features. Do not open a schema-12 database with an older executable.
 
