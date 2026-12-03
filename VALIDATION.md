@@ -80,3 +80,13 @@ The first package attempt passed extracted-ZIP and isolated executable smoke che
 
 
 Final successful workflow: https://github.com/felixzax/construction-project-coordinator/actions/runs/46969521643 at `3c12f307ed1481df17a910bf81f348c662eacb1a`. **414 passed in 303.97 seconds on Windows**. Extracted ZIP, isolated native/offscreen executable, and exact downloaded artifact checks all passed. [Download 1.12.2 Windows ZIP](https://github.com/felixzax/construction-project-coordinator/actions/runs/46969521643/artifacts/15654463932). Artifact digest: `sha256:44d5a657cee7ac281155676c9dbbfbbffab9b9533bc508378cf629df6f251e83`. Name-based lookup resolved the download issue. PR #1 remains draft; no merge or formal GitHub Release.
+
+
+## 1.13.0 optional agency contacts and desktop workspace
+
+Local Python 3.12/PySide6 full suite: **420 passed in 83.63 seconds**, including six new contacts/workspace cases and all 414 prior cases. Source smoke exited 0. Tests cover optional contact create/edit/collapse/unlink, draft resume, jurisdiction swap/backup preservation, privacy rejection, human-readable exports, live-page detach/close/reset identity, theme/refresh, shared project filtering, hiding and main close, nested-tab shortcuts and mode preference. Linux Qt/font warnings were nonfatal.
+
+Schema remains 12: no new tables or columns. Per-permit agency links/departments use existing details_json; directory details use contacts. Window mode uses appearance.ini. No agency requirements were added. Source/tested commit: `e5fa847e1129319b338d4e7319d2234f6aa22ff6`. Review notes and actual workflow results are in `review/workspace-contacts/`.
+
+
+Windows verification: **420 passed in 431.21 seconds**. [Successful workflow](https://github.com/felixzax/construction-project-coordinator/actions/runs/47193073411) at `e5fa847e1129319b338d4e7319d2234f6aa22ff6`. Extracted ZIP, isolated offscreen/native executable checks and exact downloaded artifact checks all passed. [Download 1.13.0 Windows ZIP](https://github.com/felixzax/construction-project-coordinator/actions/runs/47193073411/artifacts/15769701394); digest `sha256:7df4384415a2e1f6218db0b11b53111c8abc06067f91aecca995319937aa916c`. No merge or formal GitHub Release; PR #1 stays draft.

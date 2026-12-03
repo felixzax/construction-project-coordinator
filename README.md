@@ -4,7 +4,7 @@ A local Windows desktop workspace for construction and property development coor
 
 ## Download and run
 
-[Download the verified 1.12.2 Windows review ZIP](https://github.com/felixzax/construction-project-coordinator/actions/runs/46969521643/artifacts/15654463932). All 414 Windows tests and packaged/downloaded executable checks passed. [Successful workflow](https://github.com/felixzax/construction-project-coordinator/actions/runs/46969521643).
+[Download the verified 1.13.0 Windows review ZIP](https://github.com/felixzax/construction-project-coordinator/actions/runs/47193073411/artifacts/15769701394). All 420 Windows tests and packaged/downloaded executable checks passed. [Successful workflow](https://github.com/felixzax/construction-project-coordinator/actions/runs/47193073411).
 
 GitHub may require sign-in. Extract the ZIP into a fresh folder and run `ConstructionProjectCoordinator.exe`. Python and a companion `_internal` folder are not required. The ZIP includes README, changelog and SHA-256 checksums. Artifacts expire after 90 days. The executable is unsigned, so Windows may show a reputation prompt.
 

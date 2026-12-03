@@ -1,0 +1,20 @@
+{
+  "version": "1.13.0",
+  "schema": 12,
+  "added_tables": [],
+  "added_columns": [],
+  "tested_commit": "e5fa847e1129319b338d4e7319d2234f6aa22ff6",
+  "linux": {
+    "passed": 420,
+    "seconds": 83.63,
+    "source_smoke_exit_code": 0
+  },
+  "windows_run_url": "https://github.com/felixzax/construction-project-coordinator/actions/runs/47193073411",
+  "windows": {
+    "passed": 420,
+    "seconds": 431.21,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  }
+}
