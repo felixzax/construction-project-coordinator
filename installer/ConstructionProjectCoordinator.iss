@@ -1,12 +1,12 @@
 #ifndef AppVersion
- #define AppVersion "1.14.0"
+ #define AppVersion "1.15.0"
 #endif
 #define AppName "Construction Project Coordinator"
 [Setup]
 AppId={{873BB6AD-03A1-43DC-A51B-A42AF048BC99}
 AppName={#AppName}
 AppVersion={#AppVersion}
-AppPublisher={#AppName}
+AppPublisher=Haluvo LLC
 DefaultDirName={localappdata}\Programs\ConstructionProjectCoordinator
 DefaultGroupName={#AppName}
 PrivilegesRequired=lowest
@@ -28,6 +28,7 @@ RestartApplications=no
 UninstallDisplayName={#AppName}
 [Tasks]
 Name: "desktopicon"; Description: "Create a &desktop shortcut"; GroupDescription: "Shortcuts:"; Flags: unchecked
+Name: "associatepackages"; Description: "Open .cpcpack project packages with this app"; GroupDescription: "Project handoffs:"; Flags: unchecked
 [Files]
 Source: "..\release\ConstructionProjectCoordinator.exe"; DestDir: "{app}"; Flags: ignoreversion
 Source: "..\release\README.md"; DestDir: "{app}"; Flags: ignoreversion
@@ -36,6 +37,11 @@ Source: "..\release\SHA256SUMS.json"; DestDir: "{app}"; Flags: ignoreversion
 [Icons]
 Name: "{userprograms}\{#AppName}"; Filename: "{app}\ConstructionProjectCoordinator.exe"; AppUserModelID: "ConstructionProjectCoordinator.Desktop"
 Name: "{userdesktop}\{#AppName}"; Filename: "{app}\ConstructionProjectCoordinator.exe"; Tasks: desktopicon; AppUserModelID: "ConstructionProjectCoordinator.Desktop"
+[Registry]
+Root: HKCU; Subkey: "Software\Classes\.cpcpack"; ValueType: string; ValueName: ""; ValueData: "Haluvo.CPC.ProjectPackage"; Tasks: associatepackages; Flags: uninsdeletevalue
+Root: HKCU; Subkey: "Software\Classes\Haluvo.CPC.ProjectPackage"; ValueType: string; ValueName: ""; ValueData: "Haluvo project handoff"; Tasks: associatepackages; Flags: uninsdeletekey
+Root: HKCU; Subkey: "Software\Classes\Haluvo.CPC.ProjectPackage\DefaultIcon"; ValueType: string; ValueName: ""; ValueData: "{app}\ConstructionProjectCoordinator.exe,0"; Tasks: associatepackages
+Root: HKCU; Subkey: "Software\Classes\Haluvo.CPC.ProjectPackage\shell\open\command"; ValueType: string; ValueName: ""; ValueData: """{app}\ConstructionProjectCoordinator.exe"" ""%1"""; Tasks: associatepackages
 [Run]
 Filename: "{app}\ConstructionProjectCoordinator.exe"; Description: "Launch {#AppName}"; Flags: nowait postinstall skipifsilent
 ; Project data is stored by the app outside {app}. No UninstallDelete entries:

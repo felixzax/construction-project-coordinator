@@ -79,7 +79,7 @@ class RecoveryStore:
    if table not in allowed: raise ValueError('Unknown record type')
    if not isinstance(row_id,int): raise ValueError('Select a saved record')
    if self.db.execute(f'SELECT 1 FROM {table} WHERE id=?',(row_id,)).fetchone(): plan.setdefault(table,set()).add(row_id)
-  links=[('approvals','approval_history','approval_id'),('scope_items','custom_fields','scope_item_id'),('contracts','contract_changes','contract_id'),('contracts','finance_files','contract_id'),('budgets','finance_files','budget_id'),('documents','versions','document_id'),('registers','permit_requirements','register_id'),('bid_packages','bids','package_id'),('bids','bid_items','bid_id')]
+  links=[('payment_applications','payment_entries','application_id'),('budgets','budget_forecasts','budget_id'),('approvals','approval_history','approval_id'),('scope_items','custom_fields','scope_item_id'),('contracts','contract_changes','contract_id'),('contracts','finance_files','contract_id'),('budgets','finance_files','budget_id'),('documents','versions','document_id'),('registers','permit_requirements','register_id'),('bid_packages','bids','package_id'),('bids','bid_items','bid_id')]
   for table,fields in FIELDS.items():
    if 'project_id' in fields: links.append(('projects',table,'project_id'))
   from .regulatory_schema import REG_FIELDS
@@ -156,6 +156,7 @@ class RecoveryStore:
    for batch in chunks(plan.get('scope_items',())):self.db.execute(f'UPDATE rebates SET scope_item_id=NULL WHERE scope_item_id IN ({marks(batch)})',batch)
    for batch in chunks(plan.get('bids',())):self.db.execute(f'UPDATE contracts SET bid_id=NULL WHERE bid_id IN ({marks(batch)})',batch)
    for batch in chunks(plan.get('contracts',())):
+    self.db.execute(f'UPDATE payment_applications SET contract_id=NULL WHERE contract_id IN ({marks(batch)})',batch)
     self.db.execute(f'UPDATE receipts SET contract_id=NULL WHERE contract_id IN ({marks(batch)})',batch)
     self.db.execute(f'UPDATE approvals SET contract_id=NULL WHERE contract_id IN ({marks(batch)})',batch)
     self.db.execute(f'UPDATE work_orders SET contract_id=NULL WHERE contract_id IN ({marks(batch)})',batch)
@@ -165,6 +166,8 @@ class RecoveryStore:
    for batch in chunks(plan.get('contacts',())):
     for detail in self.rows('SELECT id,details_json FROM reg_permit_details'):
      config=json.loads(detail['details_json'])
+     if any(link.get('contact_id') in batch for link in config.get('agency_contacts',[])):
+      config['agency_contacts']=[link for link in config['agency_contacts'] if link.get('contact_id') not in batch];self.db.execute('UPDATE reg_permit_details SET details_json=? WHERE id=?',(json.dumps(config),detail['id']))
      if config.get('seal_contact_id') in batch:
       config['seal_contact_id']=None;self.db.execute('UPDATE reg_permit_details SET details_json=? WHERE id=?',(json.dumps(config),detail['id']))
     self.db.execute(f"UPDATE reg_filings SET readiness_flag='Not Ready' WHERE certifier_role_id IN(SELECT id FROM reg_project_roles WHERE contact_id IN ({marks(batch)})) AND status IN('Draft','Not Submitted','Returned','Remanded')",batch)
@@ -173,6 +176,8 @@ class RecoveryStore:
      for fk in ('contact_id','designer_id','reviewer_id','requested_from_contact_id','prepared_by_contact_id'):
       if fk in fields: self.db.execute(f'UPDATE {table} SET {fk}=NULL WHERE {fk} IN ({marks(batch)})',batch)
     self.db.execute(f'DELETE FROM project_contacts WHERE contact_id IN ({marks(batch)})',batch)
+   for batch in chunks(plan.get('email_evidence',())):self.db.execute(f'UPDATE payment_applications SET evidence_id=NULL WHERE evidence_id IN ({marks(batch)})',batch)
+   for batch in chunks(plan.get('receipts',())):self.db.execute(f'UPDATE payment_applications SET receipt_id=NULL WHERE receipt_id IN ({marks(batch)})',batch)
    for batch in chunks(plan.get('registers',())):
     self.db.execute(f'UPDATE issues SET permit_id=NULL WHERE permit_id IN ({marks(batch)})',batch)
     self.db.execute(f'UPDATE work_orders SET permit_id=NULL WHERE permit_id IN ({marks(batch)})',batch)
@@ -183,7 +188,7 @@ class RecoveryStore:
     self.db.execute(f'DELETE FROM project_sections WHERE project_id IN ({marks(batch)})',batch)
     self.db.execute(f'DELETE FROM project_contacts WHERE project_id IN ({marks(batch)})',batch)
    from .regulatory_schema import REG_FIELDS
-   order=['finance_files',*reversed(REG_FIELDS),'work_orders','approval_history','approvals','custom_fields','rebates','scope_items','project_profiles','contract_changes','issues','receipts','permit_requirements','bid_items','versions','tasks','communications','milestones','work_packages','registers','meetings','bids','bid_packages','documents','contracts','budgets','activity','projects','contacts']
+   order=['finance_files','payment_entries','payment_applications','budget_forecasts','email_evidence','contractor_assignments',*reversed(REG_FIELDS),'work_orders','approval_history','approvals','custom_fields','rebates','scope_items','project_profiles','contract_changes','issues','receipts','permit_requirements','bid_items','versions','tasks','communications','milestones','work_packages','registers','meetings','bids','bid_packages','documents','contracts','budgets','activity','projects','contacts']
    for table in order:
     for batch in chunks(plan.get(table,())): self.db.execute(f'DELETE FROM {table} WHERE id IN ({marks(batch)})',batch)
    for approval_id in changed_approvals-plan.get('approvals',set()):self.approval_evidence_changed(approval_id)

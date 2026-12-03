@@ -212,7 +212,7 @@ def test_schema_stays12_and_seal_drafts_preserve_metadata(store,pid):
  import hashlib
  expected='2d5112ff6891113c7487e8e5b1b429a56f5e77ce29a10062443e4c0e845380fd'
  assert hashlib.sha256((Path(__file__).parents[1]/'cpc/regulatory_schema.py').read_text(encoding='utf-8').encode()).hexdigest()==expected
- assert store.db.execute('PRAGMA user_version').fetchone()[0]==12
+ assert store.db.execute('PRAGMA user_version').fetchone()[0]==13
 
 
 def test_ceqa_form_does_not_require_a_cgp_site(store,pid,monkeypatch):

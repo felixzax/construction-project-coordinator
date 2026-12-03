@@ -20,7 +20,7 @@ DISCIPLINE_PAGES={
  'Other Trades':['General','Interiors','Roofing','Concrete','Masonry','Steel','Demolition'],
 }
 REGISTER_PAGES={'Proposals':'Proposal','RFIs':'RFI','Submittals':'Submittal','Permits':'Permit','Inspections':'Inspection','Punch & Changes':None}
-NAVIGATION=['Dashboard','Projects','Hidden sections','Project Profile','Scope & Systems','Custom Information','Rebates & Incentives','Corrections','Violations','Tasks',*DISCIPLINE_PAGES,'Meetings','Contacts','Communications','Documents',*REGISTER_PAGES,'Bidding','Work Orders','Contracts','Change Orders','Approvals','Budgets','Receipts','Timeline','Search','Backup & Restore','Recovery & Data','Regulatory & Permits']
+NAVIGATION=['Dashboard','Projects','Hidden sections','Project Profile','Scope & Systems','Custom Information','Rebates & Incentives','Corrections','Violations','Tasks',*DISCIPLINE_PAGES,'Meetings','Contacts','Communications','Documents',*REGISTER_PAGES,'Bidding','Contractor Assignments','Financial Controls','Email Evidence','Project Handoff','Work Orders','Contracts','Change Orders','Approvals','Budgets','Receipts','Timeline','Search','Backup & Restore','Recovery & Data','Regulatory & Permits']
 
 STATUS_CHOICES=STATUSES
 EXTRA_OPTIONS={

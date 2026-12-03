@@ -49,7 +49,7 @@ def test_proposals_crud_files_exports_and_rebates_remain_separate(window,tmp_pat
  assert w.tables['Rebates & Incentives'].rowCount()>0
  count=len(s.all('rebates'));backup=s.delete_records([('registers',row['id'])]);assert not s.rows('SELECT id FROM registers WHERE id=?',(row['id'],));assert len(s.all('rebates'))==count
  s.restore(backup);assert s.rows('SELECT title FROM registers WHERE id=?',(row['id'],))[0]['title']=='Fictional design proposal'
- assert s.db.execute('PRAGMA user_version').fetchone()[0]==12
+ assert s.db.execute('PRAGMA user_version').fetchone()[0]==13
 
 def test_branding_has_transparent_multisize_windows_icon(window,tmp_path):
  from scripts.build_branding import build

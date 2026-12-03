@@ -1,4 +1,5 @@
 import sys
+from contextlib import closing
 
 
 def smoke_test():
@@ -362,6 +363,19 @@ def smoke_test():
                 raise RuntimeError('Fixed workspace reset smoke check failed')
             if window.agency_group.isChecked():
                 raise RuntimeError('Optional agency contacts must start collapsed')
+            # Local handoff and cash controls exercise the shipped modules/resources.
+            evidence=store.save('email_evidence',dict(project_id=reg_pid,title='Frozen email evidence',sender='example@example.com',instructions='Review the fictional scope',captured_by='Office example',captured_on='2026-12-03'))
+            application=store.save('payment_applications',dict(project_id=reg_pid,title='Frozen progress claim',status='Approved',gross_amount='100',retainage_amount='10',evidence_id=evidence))
+            store.save('payment_entries',dict(project_id=reg_pid,title='Frozen partial payment',application_id=application,amount='30',paid_date='2026-12-03'))
+            if next(r for r in store.payment_rows() if r['id']==application)['balance']!='60.00':
+                raise RuntimeError('Frozen payment/retainage arithmetic failed')
+            from cpc.project_package import export_project,open_package
+            handoff=Path(folder)/'frozen.cpcpack'
+            export_project(store,reg_pid,handoff,include_financial=True,record_export=False)
+            open_package(handoff,Path(folder)/'working-copy')
+            with closing(Store(Path(folder)/'working-copy'/'coordinator.sqlite3').db) as copied:
+                if copied.execute('SELECT COUNT(*) FROM projects').fetchone()[0]!=1:
+                    raise RuntimeError('Frozen selected-project handoff failed')
             window.close()
             app.processEvents()
         finally:

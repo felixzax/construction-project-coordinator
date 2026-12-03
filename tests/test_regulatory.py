@@ -18,6 +18,12 @@ def pid(store):return store.save('projects',{'name':'Fictional coordination proj
 def snapshot(db):
  names=[r[0] for r in db.execute("SELECT name FROM sqlite_master WHERE type='table' AND name NOT GLOB 'reg_*' ORDER BY name")]
  return {n:[tuple(r) for r in db.execute(f'SELECT * FROM {n} ORDER BY rowid')] for n in names}
+def legacy_snapshot(db,before):
+ result={}
+ for name in before:
+  columns=[r[1] for r in db.execute(f'PRAGMA table_info({name})') if not(name=='projects' and r[1]=='portable_id')]
+  result[name]=[tuple(r) for r in db.execute(f'SELECT '+','.join(columns)+f' FROM {name} ORDER BY rowid')]
+ return result
 def digest(path):return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 @pytest.mark.parametrize('kind',['empty','populated'])
@@ -27,8 +33,8 @@ def test_migration_on_copy_and_rollback(tmp_path,kind):
  source_hash=digest(source);copy=tmp_path/'upgrade-copy.sqlite3'
  with sqlite3.connect(source) as src,sqlite3.connect(copy) as dest:src.backup(dest)
  s=Store(copy)
- assert s.db.execute('PRAGMA user_version').fetchone()[0]==12
- assert snapshot(s.db)==before
+ assert s.db.execute('PRAGMA user_version').fetchone()[0]==13
+ assert legacy_snapshot(s.db,before)==before
  assert set(REG_FIELDS).issubset({r[0] for r in s.db.execute("SELECT name FROM sqlite_master WHERE type='table'")})
  assert all(s.all(t)==[] for t in REG_FIELDS) # no requirements, rules, sources or settings seeded
  safety=Path(str(copy)+'.before-v1.12.0.sqlite3');assert safety.is_file()
@@ -44,7 +50,7 @@ def test_migration_on_copy_and_rollback(tmp_path,kind):
   assert not db.execute("SELECT name FROM sqlite_master WHERE name GLOB 'reg_*'").fetchall()
   assert db.execute('PRAGMA integrity_check').fetchone()[0]=='ok' and snapshot(db)==before
  # New app can also restore a v11 safety copy without dropping preferences.
- s.restore(safety);assert snapshot(s.db)==before
+ s.restore(safety);assert legacy_snapshot(s.db,before)==before
  s.db.close();saved_hash=digest(safety);reopened=Store(copy);reopened.db.close()
  assert digest(source)==source_hash and digest(safety)==saved_hash
 
@@ -52,7 +58,8 @@ def test_migration_on_copy_and_rollback(tmp_path,kind):
 def test_schema_inventory_has_no_original_column_changes(store):
  with sqlite3.connect(':memory:') as db:
   db.executescript((Path(__file__).parent/'fixtures/schema11_empty.sql').read_text())
-  for name in snapshot(db):assert [tuple(r) for r in db.execute(f'PRAGMA table_info({name})')]==[tuple(r) for r in store.db.execute(f'PRAGMA table_info({name})')]
+  for name in snapshot(db):
+   assert [tuple(r) for r in db.execute(f'PRAGMA table_info({name})')]==[tuple(r) for r in store.db.execute(f'PRAGMA table_info({name})') if not(name=='projects' and r[1]=='portable_id')]
  assert store.db.execute('PRAGMA foreign_key_check').fetchall()==[]
 
 

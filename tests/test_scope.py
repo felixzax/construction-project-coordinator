@@ -164,7 +164,7 @@ def test_v7_upgrade_retains_attachment_ids_bytes_and_finance(store,tmp_path):
   db.executescript((Path(__file__).parent/'fixtures/v7_database.sql').read_text());db.execute('UPDATE finance_files SET file_path=?',(str(legacy),));db.commit()
  upgraded=Store(old)
  try:
-  assert upgraded.db.execute('PRAGMA user_version').fetchone()[0]==12
+  assert upgraded.db.execute('PRAGMA user_version').fetchone()[0]==13
   fid=upgraded.all('finance_files')[0]['id'];copy=tmp_path/'saved.txt';upgraded.save_finance_copy(fid,copy);assert copy.read_bytes()==legacy.read_bytes()
   assert len(upgraded.all('contracts'))==1 and upgraded.all('scope_items')==[]
   assert upgraded.all('finance_files')[0]['owner_table']==''

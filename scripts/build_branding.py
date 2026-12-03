@@ -28,7 +28,7 @@ def build(output):
    p.setPen(QColor('#eff5fb'));p.setFont(QFont('Segoe UI',11,QFont.Bold));p.drawText(QRectF(12,155,140,100),Qt.AlignCenter|Qt.TextWordWrap,'Construction\nProject\nCoordinator')
   p.end();assert image.save(str(output/name),'BMP')
  version=tuple(map(int,__version__.split('.')))+(0,)
- (output/'version.txt').write_text(f'''VSVersionInfo(ffi=FixedFileInfo(filevers={version!r}, prodvers={version!r}, mask=0x3f, flags=0, OS=0x40004, fileType=1, subtype=0, date=(0,0)), kids=[StringFileInfo([StringTable('040904B0', [StringStruct('FileDescription','Construction Project Coordinator'), StringStruct('ProductName','Construction Project Coordinator'), StringStruct('FileVersion','{__version__}'), StringStruct('ProductVersion','{__version__}'), StringStruct('OriginalFilename','ConstructionProjectCoordinator.exe')])]), VarFileInfo([VarStruct('Translation',[1033,1200])])])''',encoding='utf-8')
+ (output/'version.txt').write_text(f'''VSVersionInfo(ffi=FixedFileInfo(filevers={version!r}, prodvers={version!r}, mask=0x3f, flags=0, OS=0x40004, fileType=1, subtype=0, date=(0,0)), kids=[StringFileInfo([StringTable('040904B0', [StringStruct('CompanyName','Haluvo LLC'), StringStruct('FileDescription','Construction Project Coordinator'), StringStruct('ProductName','Construction Project Coordinator'), StringStruct('FileVersion','{__version__}'), StringStruct('ProductVersion','{__version__}'), StringStruct('OriginalFilename','ConstructionProjectCoordinator.exe')])]), VarFileInfo([VarStruct('Translation',[1033,1200])])])''',encoding='utf-8')
  return output
 
 if __name__=='__main__':build(sys.argv[1] if len(sys.argv)>1 else 'build/branding')

@@ -54,7 +54,7 @@ def test_contact_links_swap_backup_export_privacy_and_invalid_ids(window,store,t
  assert any('Fictional county official' in str(r['value']) for r in store.compliance_rows(w.project_filter.currentData()))
  store.set_city_agency_contacts(rid,[]);store.restore(backup)
  assert store.city_agency_contacts(rid)[0]['phone']=='555-0120'
- assert store.db.execute('PRAGMA user_version').fetchone()[0]==12
+ assert store.db.execute('PRAGMA user_version').fetchone()[0]==13
 
 def test_detach_close_reset_preserves_widget_identity_and_records(window,store):
  w=window;original=dict(w.workspace_pages);count=w.stack.count();before=store.all('tasks')

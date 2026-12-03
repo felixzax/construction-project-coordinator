@@ -1,20 +1,51 @@
-# Construction Project Coordinator 1.14.0
+# Construction Project Coordinator 1.15.0
+
+Published by **Haluvo LLC**. This is a launch candidate for local project coordination and handoffs.
 
 A local Windows desktop workspace for construction and property development coordination, consultant disciplines, drawing registers, meetings and detailed bid estimates. Python 3.12, PySide6 and SQLite. No cloud subscription, email connection or account is required to use the app.
 
 ## Download and run
 
-[Download the Windows installer ZIP](https://github.com/felixzax/construction-project-coordinator/actions/runs/47201634959/artifacts/15773472733) · [Portable ZIP](https://github.com/felixzax/construction-project-coordinator/actions/runs/47201634959/artifacts/15773662232) · [Successful Windows build](https://github.com/felixzax/construction-project-coordinator/actions/runs/47201634959)
+Open a successful [Windows Actions build](https://github.com/felixzax/construction-project-coordinator/actions/workflows/windows.yml) and download **ConstructionProjectCoordinator-1.15.0-Windows-installer** from Artifacts. Extract the ZIP, then run **ConstructionProjectCoordinator-1.15.0-Setup.exe** on Windows 10/11 x64. The installer adds Start menu, optional desktop shortcut and optional .cpcpack file association. It needs no admin account or separate Python installation. The app and installer publisher metadata is Haluvo LLC; they remain unsigned, so Windows may show an unknown-publisher prompt. Artifacts expire after 90 days. The portable Windows-review artifact is an alternative.
 
-For installation, download the installer artifact, extract the ZIP, then run **ConstructionProjectCoordinator-1.14.0-Setup.exe** on Windows. GitHub may require sign-in. Setup includes the app and requires no separate Python installation or administrator account. All 423 Windows tests, installed-app lifecycle checks and exact downloaded artifact checks passed. The installer is unsigned; Windows may show an unknown-publisher/reputation prompt. Artifacts expire after 90 days.
+Back up your database and documents before upgrading. Schema 12 upgrades to **schema 13**, with five business tables and an internal project UUID. A **.before-v1.15.0.sqlite3** safety copy is created before changes; it is never overwritten on retry. Existing projects, files, hidden-section preferences and section order are preserved. The regulatory tables remain unchanged. Older executables cannot open schema 13. For rollback, close the app, retain a separate copy of the new database/documents, replace the database with the pre-upgrade copy, and use the matching older executable; schema-13-only edits are not in that old snapshot. See the migration tests and schema inventory in review/launch-candidate/.
 
-The portable alternative contains ConstructionProjectCoordinator.exe, README, changelog and checksums. Extract it into a fresh folder before launching. Do not copy over an older folder build.
+PR #1 remains a draft for review; a downloadable review artifact is not a merged/published GitHub Release. Windows tests must pass before the review packaging job runs. Check its successful smoke/manifest verification steps and VALIDATION.md before using a build. Back up the database and the documents folder before upgrading. Older schema-11 migrations also retain their existing `.before-v1.12.0.sqlite3` safety copy. Use this version for schema-13 records.
 
-PR #1 remains a draft for review; a downloadable review artifact is not a merged/published GitHub Release. Windows tests must pass before the review packaging job runs. Check its successful smoke/manifest verification steps and VALIDATION.md before using a build. Back up the database and the documents folder before upgrading. Opening schema 11 creates a `.before-v1.12.0.sqlite3` safety copy; schema remains 12 for the regulatory features. Do not open a schema-12 database with an older executable.
+## Financial Controls
+
+Payment Applications tracks **Payable** and **Receivable** claims/invoices separately in each currency. Gross amount includes tax if applicable; retainage and released retainage are explicit amounts, not statutory rates. Net due = gross − withheld retainage + released retainage. Approve the application before recording payments. Partial payments are allowed, overpayment/nonfinite/negative amounts are rejected, and posted currency/direction changes are blocked. The register records amounts and dates; it never transfers money or stores bank/card details. Link a contract, actual receipt or supporting email evidence where useful. Approved unpaid due items appear on Dashboard/Timeline.
+
+**Receipts & Parts remains the source of budget actual costs. Payment applications and cash entries do not add the same expense again.** Reconcile invoices with the appropriate receipt. Cash Flow keeps currencies and payable/receivable directions separate; no exchange rates or artificial net total is calculated.
+
+Budget Forecasts adds a custom cost code and an estimate of **additional future cost outside existing commitments**. Forecast completion = actual receipts + remaining contract commitments + this additional uncommitted amount. Enter an explicit zero if appropriate. Until a forecast is entered, Cost Forecast says Not estimated. These are coordination estimates, not accounting statements or tax calculations.
+
+## Contractor Assignments
+
+Create a project assignment using a directory contact, contractor name or email. **Use contractor project number (optional)** reveals their own assigned reference; leave it off when email/contact is enough. Choosing a contact snapshots their company/name and email to preserve the assignment if the directory contact is later removed. It is not a portal login or an agency-generated identifier. Assignment Files can retain work instructions/agreements; Contracts still tracks the contract's own number and agreed scope/amount.
+
+## Email Evidence
+
+Create one entry per email or decision. Record sender, recipients, subject, email date, instructions, who captured it and the capture date. **More → How to capture an email** explains Windows + Shift + S, saved PNG/JPG, Outlook Save as .msg/.eml where available, and Print → Microsoft Print to PDF. Save the record, then **More → Paste screenshot** or attach original files through **Files**. Create a separate entry for a later reply when its sender/date differs; keep prior files rather than replacing originals.
+
+**More → Create follow-up task** carries the instruction and evidence reference into a draft task. Payment applications can also link the evidence record. Export the evidence list or the detailed evidence index as CSV/DOCX; the index includes retained filenames, dates, sizes and SHA-256 checksums. Screenshots are not OCR-scanned for secrets or proof of sender identity. Redact prohibited logins/passwords/payment details before capture. Ordinary signed/stamped PDFs remain permitted. Evidence is organizational, not a certified legal chain of custody.
+
+## Portable project handoffs
+
+1. Choose the office's current project and open **Project Handoff → Export project package**. Enter the preparer/recipient/note. Financial sections are **off by default**. Review the record counts, every included file, notes and recipient before saving .cpcpack.
+2. Share that file using USB or your organization's approved transfer method. Never share/edit a live SQLite file on a network/sync drive. Financial omission removes the structured cost tables, not prices/personal information embedded in notes, permits or files. No automatic redaction or access control is claimed; the package is not encrypted.
+3. The recipient installs the same app version, uses Open editable copy (or the optional Windows file association), and reviews the package. The app validates hashes, schema/relationships and safe attachment paths, then opens an independent working copy. It never replaces the office database. A banner identifies the working copy; edits save locally. Recent working copies lets you reopen them.
+4. Export an updated .cpcpack to return edits. The received file is not rewritten automatically. **Compare package** shows current/incoming differences; cached baseline fingerprints identify potential conflicts when both sides changed. Unconfirmed baselines are labeled. There is no automatic merge or selected-row acceptance in this version: review the copy, continue from an explicitly chosen authoritative version, or make approved changes manually. Concurrent numeric record IDs can collide and require review.
+
+Project UUIDs survive backups and identify the project across computers. Packages include only the selected project's related rows, relevant contacts and retained files, preserving project hide/order preferences. They omit other projects, unfinished drafts, sessions and recovery snapshots. They are not whole-office backups. A full internal handoff can include financial sections explicitly. Images/files retain original bytes and integrity checksums; hashes are not digital signatures and do not authenticate a preparer. The office should designate one authoritative project version and archive dated packages. All recipients can see included content; role-restricted collaboration is not provided.
+
+Windows laptops work offline. There is no phone app, server, live email connection or cloud sync. Package limits: 2 GiB expanded, 10,000 members, 16 MiB manifest, 20,000 comparison differences. Preferences/window positions are local to a working folder. Baseline metadata is stored beside the database; keep the whole working folder or export a package when moving it. Database-only backup is still not a documents backup.
+
+See [launch readiness and Forma-inspired priorities](review/launch-candidate/LAUNCH-READINESS.md) for implemented features, market positioning and remaining release gaps. No claim of market exclusivity, BIM/design parity, legal compliance certification or full accounting capability is made.
 
 ## Windows installer and logo
 
-The branded **ConstructionProjectCoordinator-1.14.0-Setup.exe** installs for the current Windows user without administrator rights. It adds a Start menu entry, an optional desktop shortcut and an uninstall entry in Windows Settings. The app, executable, installer and shortcuts use the original navy/gold building-and-checkmark logo. Run Setup and follow the wizard. Close the app before upgrading. Back up your database and documents first. Uninstall removes installed program files and shortcuts while leaving project data, documents and backups in the existing local data folder.
+The branded **ConstructionProjectCoordinator-1.15.0-Setup.exe** installs for the current Windows user without administrator rights. It adds a Start menu entry, an optional desktop shortcut and an uninstall entry in Windows Settings. The app, executable, installer and shortcuts use the original navy/gold building-and-checkmark logo. Run Setup and follow the wizard. Close the app before upgrading. Back up your database and documents first. Uninstall removes installed program files and shortcuts while leaving project data, documents and backups in the existing local data folder.
 
 Windows 10/11, 64-bit is required. This build is **unsigned**; logo/branding is not a verified Microsoft publisher identity. Windows may show an unknown-publisher/reputation warning. Code signing requires a publisher certificate and is not included. The portable ZIP remains available as an alternative.
 

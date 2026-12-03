@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.15.0 — 2026-12-03 (launch candidate)
+
+- Set publisher/Windows company metadata to Haluvo LLC without moving the existing local data folder. Added optional .cpcpack association to Setup.
+- Added selected-project handoff snapshots, separate editable working copies, recent-copy reopening, package inspection and explicit comparison with potential-conflict flags. Financial sections are omitted by default; no silent merges or office-database replacement.
+- Added contractor assignments with optional contractor project number or email, and Email Evidence with screenshot capture instructions, clipboard images, original files, evidence indexes and follow-up tasks.
+- Added payable/receivable applications, retainage/release, partial-payment tracking, per-currency cash views, custom cost codes and additional-uncommitted-cost forecasts without duplicating receipt budget costs.
+- Upgraded to schema 13 with pre-upgrade copy, project UUID and five business tables; migration/rollback tests retain original rows and navigation preferences. Regulatory tables unchanged.
+
 ## 1.14.0 — 2026-12-03 (review build)
 
 - Added an original app logo, Windows icon/version resources, branded per-user Inno Setup installer, Start menu and optional desktop shortcut, and uninstall support preserving local project data. The build remains unsigned.

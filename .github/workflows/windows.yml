@@ -55,7 +55,7 @@ jobs:
       - uses: actions/upload-artifact@v6.0.0
         id: application
         with:
-          name: ConstructionProjectCoordinator-1.14.0-Windows
+          name: ConstructionProjectCoordinator-1.15.0-Windows
           path: release/*
           if-no-files-found: error
           retention-days: 90
@@ -129,13 +129,13 @@ jobs:
         run: python scripts/windows_installer.py manifest
       - uses: actions/upload-artifact@v6.0.0
         with:
-          name: ConstructionProjectCoordinator-1.14.0-Windows-review
+          name: ConstructionProjectCoordinator-1.15.0-Windows-review
           path: release/*
           retention-days: 90
           if-no-files-found: error
       - uses: actions/upload-artifact@v6.0.0
         with:
-          name: ConstructionProjectCoordinator-1.14.0-Windows-installer
+          name: ConstructionProjectCoordinator-1.15.0-Windows-installer
           path: installer-output/*
           retention-days: 90
           if-no-files-found: error
@@ -155,14 +155,14 @@ jobs:
       - uses: actions/download-artifact@v7.0.0
         with:
           github-token: ${{ github.token }}
-          name: ConstructionProjectCoordinator-1.14.0-Windows-review
+          name: ConstructionProjectCoordinator-1.15.0-Windows-review
           path: downloaded-review
       - name: Verify exact downloaded portable package
         run: python scripts/portable_build.py verify downloaded-review
       - uses: actions/download-artifact@v7.0.0
         with:
           github-token: ${{ github.token }}
-          name: ConstructionProjectCoordinator-1.14.0-Windows-installer
+          name: ConstructionProjectCoordinator-1.15.0-Windows-installer
           path: downloaded-installer
       - name: Verify exact downloaded installer and repeat lifecycle checks
         run: python scripts/windows_installer.py check-download downloaded-installer

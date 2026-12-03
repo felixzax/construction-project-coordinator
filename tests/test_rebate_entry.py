@@ -48,5 +48,5 @@ def test_custom_rebate_type_create_edit_reopen_export_and_draft(tmp_path,monkeyp
   assert store.all('rebates')[0]['program_type']=='Custom utility retrofit'
   out=tmp_path/'rebates.csv';store.export(out,store.scope_rows('rebates'))
   assert 'Custom utility retrofit' in out.read_text(encoding='utf-8-sig')
-  assert store.db.execute('PRAGMA user_version').fetchone()[0]==12
+  assert store.db.execute('PRAGMA user_version').fetchone()[0]==13
  finally:store.db.close()

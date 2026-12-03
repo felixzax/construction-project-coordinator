@@ -19,7 +19,7 @@ def permit(store,pid,**kw):
 
 
 def test_schema12_only_and_catalog_not_seeded_at_startup(store):
- assert store.db.execute('PRAGMA user_version').fetchone()[0]==12
+ assert store.db.execute('PRAGMA user_version').fetchone()[0]==13
  assert not store.all('reg_sources') and not store.all('reg_templates') and not store.all('reg_template_items')
  expected=Path(__file__).parents[1]/'review/phase2/schema-inventory.csv'
  import csv

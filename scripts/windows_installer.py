@@ -35,11 +35,17 @@ def verify(folder):
   import ctypes
   assert ctypes.windll.shell32.ExtractIconExW(str(exe),-1,None,None,0)>0,'Executable icon missing'
   assert ctypes.windll.version.GetFileVersionInfoSizeW(str(exe),None)>0,'Product version information missing'
+  company=subprocess.check_output(['powershell','-NoProfile','-Command',"(Get-Item -LiteralPath '"+str(exe).replace("'","''")+"').VersionInfo.CompanyName"],text=True).strip()
+  assert company=='Haluvo LLC','Executable publisher metadata missing'
+  import winreg
+  registry=r'Software\Microsoft\Windows\CurrentVersion\Uninstall\{873BB6AD-03A1-43DC-A51B-A42AF048BC99}_is1'
+  with winreg.OpenKey(winreg.HKEY_CURRENT_USER,registry,0,winreg.KEY_READ|winreg.KEY_WOW64_64KEY) as key:assert winreg.QueryValueEx(key,'Publisher')[0]=='Haluvo LLC'
   run_isolated(install,'offscreen');run_isolated(install,'windows');preserved()
-  subprocess.run(command,check=True,timeout=180);assert exe.is_file();preserved()
+  subprocess.run(command+['/TASKS=desktopicon,associatepackages'],check=True,timeout=180);assert exe.is_file();preserved()
+  with winreg.OpenKey(winreg.HKEY_CURRENT_USER,r'Software\Classes\.cpcpack') as key:assert winreg.QueryValueEx(key,'')[0]=='Haluvo.CPC.ProjectPackage'
   uninstaller=next(install.glob('unins*.exe'));subprocess.run([str(uninstaller),'/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART'],check=True,timeout=180)
   assert not exe.exists() and not shortcut.exists(),'Uninstall did not remove installed app/shortcut';preserved()
- result=dict(version=__version__,installer=NAME,sha256=hashlib.sha256(setup.read_bytes()).hexdigest(),silent_install=True,upgrade=True,start_menu_shortcut=True,icon_and_version_resources=True,isolated_offscreen_smoke=True,isolated_native_windows_smoke=True,uninstall=True,project_database_documents_backups_preserved=True,unsigned=True)
+ result=dict(version=__version__,publisher='Haluvo LLC',installer=NAME,sha256=hashlib.sha256(setup.read_bytes()).hexdigest(),silent_install=True,upgrade=True,start_menu_shortcut=True,icon_and_version_resources=True,optional_file_association=True,isolated_offscreen_smoke=True,isolated_native_windows_smoke=True,uninstall=True,project_database_documents_backups_preserved=True,unsigned=True)
  (folder/'installer-validation.json').write_text(json.dumps(result,indent=2)+'\n')
  print(json.dumps(result))
 

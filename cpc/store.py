@@ -6,6 +6,7 @@ import shutil
 import uuid
 import tempfile
 from contextlib import closing
+from .business import BusinessStore,BUSINESS_FIELDS
 from .compliance import ComplianceStore
 from .water_board import WaterBoardStore
 from .city_permits import CityPermitStore
@@ -54,6 +55,8 @@ FIELDS['approvals']=APPROVAL_FIELDS
 FIELDS['work_orders']=WORK_ORDER_FIELDS
 FIELDS.update(FINANCE_FIELDS)
 FIELDS.update(SCOPE_FIELDS)
+FIELDS.update(BUSINESS_FIELDS)
+FIELDS['projects'].append('portable_id')
 FIELDS['finance_files'].extend(['owner_table','owner_id'])
 FIELDS['receipts'].extend(RECEIPT_FINANCE_COLUMNS)
 FIELDS['registers'].extend(PERMIT_COLUMNS)
@@ -61,13 +64,16 @@ FIELDS['permit_requirements']=REQUIREMENT_FIELDS+['completed_on']
 for _table,_columns in ADDED_COLUMNS.items():
  FIELDS[_table].extend(_columns)
 
-class Store(ComplianceStore,WaterBoardStore,CityPermitStore,RegulatoryStore,WorkOrderStore,ApprovalStore,NavigationStore,ScopeStore,FinanceStore,IssueStore,ReceiptStore,RecoveryStore,PermitStore,DevelopmentStore):
+class Store(BusinessStore,ComplianceStore,WaterBoardStore,CityPermitStore,RegulatoryStore,WorkOrderStore,ApprovalStore,NavigationStore,ScopeStore,FinanceStore,IssueStore,ReceiptStore,RecoveryStore,PermitStore,DevelopmentStore):
  def __init__(self, path):
   self.path=Path(path); self.path.parent.mkdir(parents=True,exist_ok=True)
   self.db=sqlite3.connect(self.path); self.db.row_factory=sqlite3.Row
   version=self.db.execute('PRAGMA user_version').fetchone()[0]
-  if version not in (0,1,2,3,4,5,6,7,8,9,10,11,12):
+  if version not in (0,1,2,3,4,5,6,7,8,9,10,11,12,13):
    self.db.close(); raise ValueError('This database requires a newer version of the application')
+  if version in range(1,13):
+   safety=Path(str(self.path)+'.before-v1.15.0.sqlite3')
+   if not safety.exists():self.backup(safety)
   if version in range(1,12):
    safety=Path(str(self.path)+'.before-v1.12.0.sqlite3')
    # Never overwrite the first rollback copy on a retried migration.
@@ -87,6 +93,7 @@ class Store(ComplianceStore,WaterBoardStore,CityPermitStore,RegulatoryStore,Work
   self.migrate_approvals()
   self.migrate_work_orders()
   self.migrate_regulatory()
+  self.migrate_business()
   self.db.execute("PRAGMA journal_mode=WAL")
   self.db.execute("PRAGMA synchronous=FULL")
   self.db.execute("PRAGMA busy_timeout=5000")
@@ -117,6 +124,7 @@ class Store(ComplianceStore,WaterBoardStore,CityPermitStore,RegulatoryStore,Work
   self.validate_receipt(table,data,row_id)
   self.validate_issue(table,data,row_id)
   self.validate_finance(table,data,row_id)
+  self.validate_business(table,data,row_id)
   self.validate_scope(table,data,row_id)
   self.validate_approval(table,data,row_id)
   self.validate_work_order(table,data,row_id)
@@ -135,6 +143,7 @@ class Store(ComplianceStore,WaterBoardStore,CityPermitStore,RegulatoryStore,Work
    else:
     row_id=self.db.execute(f'INSERT INTO {table} ('+','.join(data)+') VALUES ('+','.join('?' for _ in data)+')',list(data.values())).lastrowid
    self.water_after_save(table,data,row_id)
+   self.business_after_save(table,data,row_id,previous[0] if 'previous' in locals() else None)
    if profile_settings:
     self.db.execute('INSERT OR IGNORE INTO reg_project_settings(project_id) VALUES(?)',(data['project_id'],))
     self.db.execute('UPDATE reg_project_settings SET '+','.join(k+'=?' for k in profile_settings)+' WHERE project_id=?', [*profile_settings.values(),data['project_id']])
@@ -193,9 +202,10 @@ class Store(ComplianceStore,WaterBoardStore,CityPermitStore,RegulatoryStore,Work
    with closing(sqlite3.connect(f'{source.resolve().as_uri()}?mode=ro',uri=True)) as candidate:
     if candidate.execute('PRAGMA integrity_check').fetchone()[0]!='ok': raise ValueError('Invalid backup')
     version=candidate.execute('PRAGMA user_version').fetchone()[0]
-    if version not in (1,2,3,4,5,6,7,8,9,10,11,12): raise ValueError('Unsupported backup version')
+    if version not in (1,2,3,4,5,6,7,8,9,10,11,12,13): raise ValueError('Unsupported backup version')
     # Validate the original schema before any CREATE TABLE statement can mask missing tables.
     for table in list(FIELDS)+['versions','activity','project_contacts']+RECOVERY_TABLES+['project_sections','project_section_order','approval_history']:
+     if version<13 and table in BUSINESS_FIELDS:continue
      if version<12 and table in REG_FIELDS:continue
      if version<11 and table=='work_orders':continue
      if version<10 and table in ('approvals','approval_history'):continue
@@ -208,6 +218,7 @@ class Store(ComplianceStore,WaterBoardStore,CityPermitStore,RegulatoryStore,Work
      if version==1 and table in NEW_FIELDS: continue
      if version<=2 and table=='permit_requirements': continue
      expected={r[1] for r in self.db.execute(f'PRAGMA table_info({table})')}
+     if version<13 and table=='projects':expected-={'portable_id'}
      if version<10 and table=='receipts':expected-=set(RECEIPT_PARTS_COLUMNS)
      if version<8 and table=='finance_files':expected-={'owner_table','owner_id'}
      if version<7 and table=='receipts':expected-=set(RECEIPT_FINANCE_COLUMNS)
@@ -242,7 +253,7 @@ class Store(ComplianceStore,WaterBoardStore,CityPermitStore,RegulatoryStore,Work
   for title,rows in [('Outstanding tasks',self.outstanding(pid)),('Documents',self.rows('SELECT d.title,v.revision,v.status,v.requirements,v.resubmission FROM documents d LEFT JOIN versions v ON v.id=(SELECT MAX(id) FROM versions WHERE document_id=d.id) WHERE d.project_id=?',(pid,))),('Milestones',self.rows('SELECT title,phase,deadline,status FROM milestones WHERE project_id=? ORDER BY deadline',(pid,))),('Communication',self.rows('SELECT occurred,summary,follow_up,status FROM communications WHERE project_id=? ORDER BY occurred DESC',(pid,)))]:
    out+=f'<h2>{title}</h2>'
    for r in rows: out+='<p>'+' | '.join(f'{e(k)}: {e(v)}' for k,v in r.items() if k not in ('id','project_id','contact_id'))+'</p>'
-  return out+self.development_report(pid)+self.permit_checklist_report(pid)+self.receipt_report(pid)+self.issue_report(pid)+self.finance_report(pid)+self.scope_report(pid)+self.approval_report(pid)+self.work_order_report(pid)+self.compliance_report(pid)
+  return out+self.development_report(pid)+self.permit_checklist_report(pid)+self.receipt_report(pid)+self.issue_report(pid)+self.finance_report(pid)+self.scope_report(pid)+self.approval_report(pid)+self.work_order_report(pid)+self.compliance_report(pid)+self.business_report(pid)
  def draft(self,comm):
   p=self.rows('SELECT name FROM projects WHERE id=?',(comm['project_id'],))[0]
   c=self.rows('SELECT name,email FROM contacts WHERE id=?',(comm['contact_id'],))
