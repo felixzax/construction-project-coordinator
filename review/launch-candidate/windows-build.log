@@ -1,0 +1,522 @@
+﻿2026-12-03T23:04:52.3679463Z Current runner version: '2.338.2'
+2026-12-03T23:04:52.3700948Z ##[group]Runner Image Provisioner
+2026-12-03T23:04:52.3701601Z Hosted Compute Agent
+2026-12-03T23:04:52.3702024Z Version: 20261111.635
+2026-12-03T23:04:52.3702553Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-03T23:04:52.3703123Z Build Date: 2026-11-11T01:49:01Z
+2026-12-03T23:04:52.3703686Z Worker ID: {b316c282-830d-4b08-baf3-b603c81be6a7}
+2026-12-03T23:04:52.3704231Z Region: eastus2
+2026-12-03T23:04:52.3704637Z Cloud: Azure
+2026-12-03T23:04:52.3705066Z ##[endgroup]
+2026-12-03T23:04:52.3706031Z ##[group]Operating System
+2026-12-03T23:04:52.3706496Z Microsoft Windows Server 2025
+2026-12-03T23:04:52.3706951Z 10.0.26100
+2026-12-03T23:04:52.3707325Z Datacenter
+2026-12-03T23:04:52.3707748Z ##[endgroup]
+2026-12-03T23:04:52.3708148Z ##[group]Runner Image
+2026-12-03T23:04:52.3708571Z Image: windows-2025-vs2026
+2026-12-03T23:04:52.3709019Z Version: 20261123.321.1
+2026-12-03T23:04:52.3710301Z Included Software: https://github.com/actions/runner-images/blob/win25-vs2026/20261123.321/images/windows/Windows2025-VS2026-Readme.md
+2026-12-03T23:04:52.3711810Z Image Release: https://github.com/actions/runner-images/releases/tag/win25-vs2026%2F20261123.321
+2026-12-03T23:04:52.3712560Z ##[endgroup]
+2026-12-03T23:04:52.3713512Z ##[group]GITHUB_TOKEN Permissions
+2026-12-03T23:04:52.3715270Z Actions: read
+2026-12-03T23:04:52.3715754Z Contents: read
+2026-12-03T23:04:52.3716170Z Metadata: read
+2026-12-03T23:04:52.3716627Z ##[endgroup]
+2026-12-03T23:04:52.3718361Z Secret source: Actions
+2026-12-03T23:04:52.3719101Z Cache mode: write
+2026-12-03T23:04:52.3719664Z Prepare workflow directory
+2026-12-03T23:04:52.4052041Z Prepare all required actions
+2026-12-03T23:04:52.4125050Z Getting action download info
+2026-12-03T23:04:52.7053589Z Download action repository 'actions/checkout@v7.0.1' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+2026-12-03T23:04:52.8048886Z Download action repository 'actions/setup-python@v7.1.0' (SHA:6d4fd22b20465ccc0f7354476588e8df7c9ca0e0)
+2026-12-03T23:04:52.9268290Z Download action repository 'actions/upload-artifact@v6.0.0' (SHA:b7c566a772e6b6bfb58ed0dc250532a479d7789f)
+2026-12-03T23:04:53.1940787Z Complete job name: review-build
+2026-12-03T23:04:53.3142408Z ##[group]Run actions/checkout@v7.0.1
+2026-12-03T23:04:53.3143257Z with:
+2026-12-03T23:04:53.3143638Z   repository: felixzax/construction-project-coordinator
+2026-12-03T23:04:53.3146822Z   token: ***
+2026-12-03T23:04:53.3147133Z   ssh-strict: true
+2026-12-03T23:04:53.3147427Z   ssh-user: git
+2026-12-03T23:04:53.3148062Z   clean: true
+2026-12-03T23:04:53.3148365Z   sparse-checkout-cone-mode: true
+2026-12-03T23:04:53.3148727Z   fetch-depth: 1
+2026-12-03T23:04:53.3149016Z   fetch-tags: false
+2026-12-03T23:04:53.3149313Z   show-progress: true
+2026-12-03T23:04:53.3149610Z   lfs: false
+2026-12-03T23:04:53.3149882Z   submodules: false
+2026-12-03T23:04:53.3150187Z   set-safe-directory: true
+2026-12-03T23:04:53.3150568Z   allow-unsafe-pr-checkout: false
+2026-12-03T23:04:53.3151082Z ##[endgroup]
+2026-12-03T23:04:53.4497742Z Syncing repository: felixzax/construction-project-coordinator
+2026-12-03T23:04:53.4499950Z ##[group]Getting Git version info
+2026-12-03T23:04:53.4500676Z Working directory is 'D:\a\construction-project-coordinator\construction-project-coordinator'
+2026-12-03T23:04:53.5104352Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-03T23:04:53.8449374Z git version 2.56.1.windows.1
+2026-12-03T23:04:53.8495593Z ##[endgroup]
+2026-12-03T23:04:53.8512030Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-03T23:04:53.9118535Z Deleting the contents of 'D:\a\construction-project-coordinator\construction-project-coordinator'
+2026-12-03T23:04:53.9122235Z ##[group]Determining repository object format
+2026-12-03T23:04:53.9123913Z ##[endgroup]
+2026-12-03T23:04:53.9124702Z ##[group]Initializing the repository
+2026-12-03T23:04:53.9131797Z [command]"C:\Program Files\Git\bin\git.exe" init D:\a\construction-project-coordinator\construction-project-coordinator
+2026-12-03T23:04:54.0533395Z Initialized empty Git repository in D:/a/construction-project-coordinator/construction-project-coordinator/.git/
+2026-12-03T23:04:54.0576136Z [command]"C:\Program Files\Git\bin\git.exe" remote add origin https://github.com/felixzax/construction-project-coordinator
+2026-12-03T23:04:54.1174334Z ##[endgroup]
+2026-12-03T23:04:54.1175334Z ##[group]Disabling automatic garbage collection
+2026-12-03T23:04:54.1480859Z ##[endgroup]
+2026-12-03T23:04:54.1482139Z ##[group]Setting up auth
+2026-12-03T23:04:54.1483072Z Removing SSH command configuration
+2026-12-03T23:04:55.6356633Z Removing HTTP extra header
+2026-12-03T23:04:56.7920379Z ##[endgroup]
+2026-12-03T23:04:56.7921315Z ##[group]Fetching the repository
+2026-12-03T23:04:56.7931472Z [command]"C:\Program Files\Git\bin\git.exe" -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +541826e125e7647dc660b88850343c9ced16f93e:refs/remotes/origin/feature/regulatory-phase-2
+2026-12-03T23:04:57.9367398Z From https://github.com/felixzax/construction-project-coordinator
+2026-12-03T23:04:57.9368658Z  * [new ref]         541826e125e7647dc660b88850343c9ced16f93e -> origin/feature/regulatory-phase-2
+2026-12-03T23:04:57.9411187Z [command]"C:\Program Files\Git\bin\git.exe" branch --list --remote origin/feature/regulatory-phase-2
+2026-12-03T23:04:57.9773815Z   origin/feature/regulatory-phase-2
+2026-12-03T23:04:57.9812935Z [command]"C:\Program Files\Git\bin\git.exe" rev-parse refs/remotes/origin/feature/regulatory-phase-2
+2026-12-03T23:04:58.0123314Z 541826e125e7647dc660b88850343c9ced16f93e
+2026-12-03T23:04:58.0154063Z ##[endgroup]
+2026-12-03T23:04:58.0154486Z ##[group]Determining the checkout info
+2026-12-03T23:04:58.0155533Z ##[endgroup]
+2026-12-03T23:04:58.0162640Z [command]"C:\Program Files\Git\bin\git.exe" sparse-checkout disable
+2026-12-03T23:04:58.0905417Z ##[group]Checking out the ref
+2026-12-03T23:04:58.0912908Z [command]"C:\Program Files\Git\bin\git.exe" checkout --progress --force -B feature/regulatory-phase-2 refs/remotes/origin/feature/regulatory-phase-2
+2026-12-03T23:04:58.2580505Z Switched to a new branch 'feature/regulatory-phase-2'
+2026-12-03T23:04:58.2634489Z branch 'feature/regulatory-phase-2' set up to track 'origin/feature/regulatory-phase-2'.
+2026-12-03T23:04:58.2675489Z ##[endgroup]
+2026-12-03T23:04:58.3086475Z [command]"C:\Program Files\Git\bin\git.exe" log -1 --format=%H
+2026-12-03T23:04:58.3361430Z 541826e125e7647dc660b88850343c9ced16f93e
+2026-12-03T23:04:58.3749683Z ##[group]Run actions/setup-python@v7.1.0
+2026-12-03T23:04:58.3749970Z with:
+2026-12-03T23:04:58.3750128Z   python-version: 3.12
+2026-12-03T23:04:58.3750307Z   cache: pip
+2026-12-03T23:04:58.3750450Z   check-latest: false
+2026-12-03T23:04:58.3752410Z   token: ***
+2026-12-03T23:04:58.3752664Z   mirror: https://raw.githubusercontent.com/actions/python-versions/main
+2026-12-03T23:04:58.3752988Z   update-environment: true
+2026-12-03T23:04:58.3753206Z   allow-prereleases: false
+2026-12-03T23:04:58.3753403Z   freethreaded: false
+2026-12-03T23:04:58.3753577Z ##[endgroup]
+2026-12-03T23:04:58.4947654Z ##[group]Installed versions
+2026-12-03T23:04:58.5099668Z Successfully set up CPython (3.12.10)
+2026-12-03T23:04:58.5103297Z ##[endgroup]
+2026-12-03T23:05:01.2490236Z Cache hit for: setup-python-Windows-x64-python-3.12.10-pip-f93ef56609866169ea7980bf69ec3db1c7cca70c5eb1bffe30b8360e2219dda7
+2026-12-03T23:05:02.2958288Z Received 142606336 of 209454577 (68.1%), 135.9 MBs/sec
+2026-12-03T23:05:02.6928825Z Received 209454577 of 209454577 (100.0%), 142.3 MBs/sec
+2026-12-03T23:05:02.6931365Z Cache Size: ~200 MB (209454577 B)
+2026-12-03T23:05:02.7035997Z [command]"C:\Program Files\Git\usr\bin\tar.exe" -xf D:/a/_temp/4bd37f87-4789-45d7-b4ad-c32331bd929d/cache.tzst -P -C D:/a/construction-project-coordinator/construction-project-coordinator --force-local --use-compress-program "zstd -d"
+2026-12-03T23:05:03.2543623Z Cache restored successfully
+2026-12-03T23:05:03.2637686Z Cache restored from key: setup-python-Windows-x64-python-3.12.10-pip-f93ef56609866169ea7980bf69ec3db1c7cca70c5eb1bffe30b8360e2219dda7
+2026-12-03T23:05:03.2931425Z ##[group]Run python -m pip install -r requirements-dev.txt
+2026-12-03T23:05:03.2931888Z [36;1mpython -m pip install -r requirements-dev.txt[0m
+2026-12-03T23:05:03.3390809Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-03T23:05:03.3391111Z env:
+2026-12-03T23:05:03.3391354Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-03T23:05:03.3392152Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.12.10\x64/lib/pkgconfig
+2026-12-03T23:05:03.3392523Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-03T23:05:03.3392844Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-03T23:05:03.3393177Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-03T23:05:03.3393446Z ##[endgroup]
+2026-12-03T23:05:06.1998231Z Collecting PySide6==6.8.3 (from -r D:\a\construction-project-coordinator\construction-project-coordinator\requirements.txt (line 1))
+2026-12-03T23:05:06.2017018Z   Using cached PySide6-6.8.3-cp39-abi3-win_amd64.whl.metadata (5.7 kB)
+2026-12-03T23:05:06.2275431Z Collecting python-docx==1.2.0 (from -r D:\a\construction-project-coordinator\construction-project-coordinator\requirements.txt (line 2))
+2026-12-03T23:05:06.2295556Z   Using cached python_docx-1.2.0-py3-none-any.whl.metadata (2.0 kB)
+2026-12-03T23:05:06.2550564Z Collecting openpyxl==3.1.5 (from -r D:\a\construction-project-coordinator\construction-project-coordinator\requirements.txt (line 3))
+2026-12-03T23:05:06.2567301Z   Using cached openpyxl-3.1.5-py2.py3-none-any.whl.metadata (2.5 kB)
+2026-12-03T23:05:06.2861338Z Collecting pytest==8.3.5 (from -r requirements-dev.txt (line 2))
+2026-12-03T23:05:06.2879123Z   Using cached pytest-8.3.5-py3-none-any.whl.metadata (7.6 kB)
+2026-12-03T23:05:06.3279767Z Collecting pyinstaller==6.12.0 (from -r requirements-dev.txt (line 3))
+2026-12-03T23:05:06.3326038Z   Using cached pyinstaller-6.12.0-py3-none-win_amd64.whl.metadata (8.3 kB)
+2026-12-03T23:05:06.3652696Z Collecting shiboken6==6.8.3 (from PySide6==6.8.3->-r D:\a\construction-project-coordinator\construction-project-coordinator\requirements.txt (line 1))
+2026-12-03T23:05:06.3675707Z   Using cached shiboken6-6.8.3-cp39-abi3-win_amd64.whl.metadata (2.8 kB)
+2026-12-03T23:05:06.4138633Z Collecting PySide6-Essentials==6.8.3 (from PySide6==6.8.3->-r D:\a\construction-project-coordinator\construction-project-coordinator\requirements.txt (line 1))
+2026-12-03T23:05:06.4157610Z   Using cached PySide6_Essentials-6.8.3-cp39-abi3-win_amd64.whl.metadata (4.1 kB)
+2026-12-03T23:05:06.4440934Z Collecting PySide6-Addons==6.8.3 (from PySide6==6.8.3->-r D:\a\construction-project-coordinator\construction-project-coordinator\requirements.txt (line 1))
+2026-12-03T23:05:06.4458590Z   Using cached PySide6_Addons-6.8.3-cp39-abi3-win_amd64.whl.metadata (4.4 kB)
+2026-12-03T23:05:06.6480000Z Collecting lxml>=3.1.0 (from python-docx==1.2.0->-r D:\a\construction-project-coordinator\construction-project-coordinator\requirements.txt (line 2))
+2026-12-03T23:05:06.6499088Z   Using cached lxml-6.2.1-cp312-cp312-win_amd64.whl.metadata (4.7 kB)
+2026-12-03T23:05:06.6727148Z Collecting typing_extensions>=4.9.0 (from python-docx==1.2.0->-r D:\a\construction-project-coordinator\construction-project-coordinator\requirements.txt (line 2))
+2026-12-03T23:05:06.6753961Z   Using cached typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+2026-12-03T23:05:06.6948732Z Collecting et-xmlfile (from openpyxl==3.1.5->-r D:\a\construction-project-coordinator\construction-project-coordinator\requirements.txt (line 3))
+2026-12-03T23:05:06.6966840Z   Using cached et_xmlfile-2.0.0-py3-none-any.whl.metadata (2.7 kB)
+2026-12-03T23:05:06.6999907Z Requirement already satisfied: colorama in C:\hostedtoolcache\windows\Python\3.12.10\x64\Lib\site-packages (from pytest==8.3.5->-r requirements-dev.txt (line 2)) (0.4.6)
+2026-12-03T23:05:06.7160135Z Collecting iniconfig (from pytest==8.3.5->-r requirements-dev.txt (line 2))
+2026-12-03T23:05:06.7180063Z   Using cached iniconfig-2.3.1-py3-none-any.whl.metadata (2.8 kB)
+2026-12-03T23:05:06.7207135Z Requirement already satisfied: packaging in C:\hostedtoolcache\windows\Python\3.12.10\x64\Lib\site-packages (from pytest==8.3.5->-r requirements-dev.txt (line 2)) (26.4)
+2026-12-03T23:05:06.7392692Z Collecting pluggy<2,>=1.5 (from pytest==8.3.5->-r requirements-dev.txt (line 2))
+2026-12-03T23:05:06.7409259Z   Using cached pluggy-1.7.0-py3-none-any.whl.metadata (5.0 kB)
+2026-12-03T23:05:06.8086824Z Collecting setuptools>=42.0.0 (from pyinstaller==6.12.0->-r requirements-dev.txt (line 3))
+2026-12-03T23:05:06.8107664Z   Using cached setuptools-84.2.1-py3-none-any.whl.metadata (6.6 kB)
+2026-12-03T23:05:06.8347673Z Collecting altgraph (from pyinstaller==6.12.0->-r requirements-dev.txt (line 3))
+2026-12-03T23:05:06.8363134Z   Using cached altgraph-0.17.5-py2.py3-none-any.whl.metadata (7.5 kB)
+2026-12-03T23:05:06.8600201Z Collecting pyinstaller-hooks-contrib>=2025.1 (from pyinstaller==6.12.0->-r requirements-dev.txt (line 3))
+2026-12-03T23:05:06.8633941Z   Using cached pyinstaller_hooks_contrib-2026.10-py3-none-any.whl.metadata (16 kB)
+2026-12-03T23:05:06.8849627Z Collecting pefile!=2024.8.26,>=2022.5.30 (from pyinstaller==6.12.0->-r requirements-dev.txt (line 3))
+2026-12-03T23:05:06.8866236Z   Using cached pefile-2023.2.7-py3-none-any.whl.metadata (1.4 kB)
+2026-12-03T23:05:06.9146173Z Collecting pywin32-ctypes>=0.2.1 (from pyinstaller==6.12.0->-r requirements-dev.txt (line 3))
+2026-12-03T23:05:06.9163360Z   Using cached pywin32_ctypes-0.2.3-py3-none-any.whl.metadata (3.9 kB)
+2026-12-03T23:05:06.9463936Z Using cached PySide6-6.8.3-cp39-abi3-win_amd64.whl (561 kB)
+2026-12-03T23:05:06.9481220Z Using cached python_docx-1.2.0-py3-none-any.whl (252 kB)
+2026-12-03T23:05:06.9508966Z Using cached openpyxl-3.1.5-py2.py3-none-any.whl (250 kB)
+2026-12-03T23:05:06.9524497Z Using cached pytest-8.3.5-py3-none-any.whl (343 kB)
+2026-12-03T23:05:06.9540411Z Using cached pyinstaller-6.12.0-py3-none-win_amd64.whl (1.3 MB)
+2026-12-03T23:05:06.9560638Z Using cached PySide6_Addons-6.8.3-cp39-abi3-win_amd64.whl (127.9 MB)
+2026-12-03T23:05:07.0070730Z Using cached PySide6_Essentials-6.8.3-cp39-abi3-win_amd64.whl (72.2 MB)
+2026-12-03T23:05:07.0369712Z Using cached shiboken6-6.8.3-cp39-abi3-win_amd64.whl (1.2 MB)
+2026-12-03T23:05:07.0389592Z Using cached pluggy-1.7.0-py3-none-any.whl (27 kB)
+2026-12-03T23:05:07.0406757Z Using cached lxml-6.2.1-cp312-cp312-win_amd64.whl (4.1 MB)
+2026-12-03T23:05:07.0438531Z Using cached pefile-2023.2.7-py3-none-any.whl (71 kB)
+2026-12-03T23:05:07.0452437Z Using cached pyinstaller_hooks_contrib-2026.10-py3-none-any.whl (463 kB)
+2026-12-03T23:05:07.0470229Z Using cached pywin32_ctypes-0.2.3-py3-none-any.whl (30 kB)
+2026-12-03T23:05:07.0484194Z Using cached setuptools-84.2.1-py3-none-any.whl (876 kB)
+2026-12-03T23:05:07.0515932Z Using cached typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+2026-12-03T23:05:07.0529929Z Using cached altgraph-0.17.5-py2.py3-none-any.whl (21 kB)
+2026-12-03T23:05:07.0545797Z Using cached et_xmlfile-2.0.0-py3-none-any.whl (18 kB)
+2026-12-03T23:05:07.0559684Z Using cached iniconfig-2.3.1-py3-none-any.whl (7.6 kB)
+2026-12-03T23:05:07.5949939Z Installing collected packages: altgraph, typing_extensions, shiboken6, setuptools, pywin32-ctypes, pyinstaller-hooks-contrib, pluggy, pefile, lxml, iniconfig, et-xmlfile, python-docx, pytest, PySide6-Essentials, pyinstaller, openpyxl, PySide6-Addons, PySide6
+2026-12-03T23:05:23.0146169Z 
+2026-12-03T23:05:23.0168600Z Successfully installed PySide6-6.8.3 PySide6-Addons-6.8.3 PySide6-Essentials-6.8.3 altgraph-0.17.5 et-xmlfile-2.0.0 iniconfig-2.3.1 lxml-6.2.1 openpyxl-3.1.5 pefile-2023.2.7 pluggy-1.7.0 pyinstaller-6.12.0 pyinstaller-hooks-contrib-2026.10 pytest-8.3.5 python-docx-1.2.0 pywin32-ctypes-0.2.3 setuptools-84.2.1 shiboken6-6.8.3 typing_extensions-4.16.0
+2026-12-03T23:05:23.1968032Z ##[group]Run python scripts/build_branding.py
+2026-12-03T23:05:23.1968378Z [36;1mpython scripts/build_branding.py[0m
+2026-12-03T23:05:23.2028043Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-03T23:05:23.2028323Z env:
+2026-12-03T23:05:23.2028547Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-03T23:05:23.2028935Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.12.10\x64/lib/pkgconfig
+2026-12-03T23:05:23.2029302Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-03T23:05:23.2029612Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-03T23:05:23.2029917Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-03T23:05:23.2030166Z ##[endgroup]
+2026-12-03T23:05:24.2999971Z ##[group]Run python -m PyInstaller --noconfirm --clean --windowed --onefile --icon build/branding/app.ico --version-file build/branding/version.txt --add-data "cpc/assets/cpc-logo.svg;cpc/assets" --collect-all shiboken6 --add-data "cpc/permit_catalog.json;cpc" --add-data "cpc/water_catalog.json;cpc" --name ConstructionProjectCoordinator main.py
+2026-12-03T23:05:24.3002535Z [36;1mpython -m PyInstaller --noconfirm --clean --windowed --onefile --icon build/branding/app.ico --version-file build/branding/version.txt --add-data "cpc/assets/cpc-logo.svg;cpc/assets" --collect-all shiboken6 --add-data "cpc/permit_catalog.json;cpc" --add-data "cpc/water_catalog.json;cpc" --name ConstructionProjectCoordinator main.py[0m
+2026-12-03T23:05:24.3059548Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-03T23:05:24.3059820Z env:
+2026-12-03T23:05:24.3060041Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-03T23:05:24.3060468Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.12.10\x64/lib/pkgconfig
+2026-12-03T23:05:24.3060830Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-03T23:05:24.3061142Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-03T23:05:24.3061463Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-03T23:05:24.3061730Z ##[endgroup]
+2026-12-03T23:05:25.0410974Z 400 INFO: PyInstaller: 6.12.0, contrib hooks: 2026.10
+2026-12-03T23:05:25.0412512Z 400 INFO: Python: 3.12.10
+2026-12-03T23:05:25.0631774Z 420 INFO: Platform: Windows-2025Server-10.0.26100-SP0
+2026-12-03T23:05:25.0632745Z 420 INFO: Python environment: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-03T23:05:25.0633634Z 420 INFO: wrote D:\a\construction-project-coordinator\construction-project-coordinator\ConstructionProjectCoordinator.spec
+2026-12-03T23:05:25.0684537Z 428 INFO: Removing temporary files and cleaning cache in C:\Users\runneradmin\AppData\Local\pyinstaller
+2026-12-03T23:05:25.7605022Z 1118 INFO: Module search paths (PYTHONPATH):
+2026-12-03T23:05:25.7605505Z ['D:\\a\\construction-project-coordinator\\construction-project-coordinator',
+2026-12-03T23:05:25.7605986Z  'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\python312.zip',
+2026-12-03T23:05:25.7606315Z  'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\DLLs',
+2026-12-03T23:05:25.7606625Z  'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib',
+2026-12-03T23:05:25.7606903Z  'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64',
+2026-12-03T23:05:25.7607222Z  'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages',
+2026-12-03T23:05:25.7607628Z  'D:\\a\\construction-project-coordinator\\construction-project-coordinator']
+2026-12-03T23:05:25.9470307Z 1305 INFO: Appending 'binaries' from .spec
+2026-12-03T23:05:25.9473984Z 1307 INFO: Appending 'datas' from .spec
+2026-12-03T23:05:25.9482754Z 1307 INFO: checking Analysis
+2026-12-03T23:05:25.9483608Z 1307 INFO: Building Analysis because Analysis-00.toc is non existent
+2026-12-03T23:05:25.9484210Z 1307 INFO: Running Analysis Analysis-00.toc
+2026-12-03T23:05:25.9484606Z 1307 INFO: Target bytecode optimization level: 0
+2026-12-03T23:05:25.9484935Z 1307 INFO: Initializing module dependency graph...
+2026-12-03T23:05:25.9843951Z 1344 INFO: Initializing module graph hook caches...
+2026-12-03T23:05:25.9957484Z 1354 INFO: Analyzing modules for base_library.zip ...
+2026-12-03T23:05:26.5550962Z 1914 INFO: Processing standard module hook 'hook-heapq.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks'
+2026-12-03T23:05:26.8956225Z 2254 INFO: Processing standard module hook 'hook-encodings.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks'
+2026-12-03T23:05:29.4119953Z 4770 INFO: Processing standard module hook 'hook-pickle.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks'
+2026-12-03T23:05:31.0697986Z 6427 INFO: Caching module dependency graph...
+2026-12-03T23:05:31.0984218Z 6458 INFO: Looking for Python shared library...
+2026-12-03T23:05:31.1283527Z 6488 INFO: Using Python shared library: C:\hostedtoolcache\windows\Python\3.12.10\x64\python312.dll
+2026-12-03T23:05:31.1284135Z 6488 INFO: Analyzing D:\a\construction-project-coordinator\construction-project-coordinator\main.py
+2026-12-03T23:05:31.1503665Z 6508 INFO: Processing standard module hook 'hook-PySide6.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks'
+2026-12-03T23:05:31.2763176Z 6635 INFO: Processing standard module hook 'hook-shiboken6.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks'
+2026-12-03T23:05:31.2776433Z 6637 INFO: Processing standard module hook 'hook-PySide6.QtNetwork.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks'
+2026-12-03T23:05:32.0199321Z 7379 INFO: Processing standard module hook 'hook-PySide6.QtWidgets.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks'
+2026-12-03T23:05:32.1685409Z 7528 INFO: Processing standard module hook 'hook-PySide6.QtCore.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks'
+2026-12-03T23:05:32.4200692Z 7779 INFO: Processing standard module hook 'hook-sqlite3.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks'
+2026-12-03T23:05:32.7112145Z 8070 INFO: Processing standard module hook 'hook-platform.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks'
+2026-12-03T23:05:32.8888862Z 8248 INFO: Processing standard module hook 'hook-PySide6.QtGui.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks'
+2026-12-03T23:05:33.4508005Z 8809 INFO: Processing standard module hook 'hook-PySide6.QtPrintSupport.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks'
+2026-12-03T23:05:33.6701142Z 9028 INFO: Processing standard module hook 'hook-openpyxl.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+2026-12-03T23:05:33.7347880Z 9094 INFO: Processing standard module hook 'hook-lxml.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+2026-12-03T23:05:33.9518769Z 9310 INFO: Processing standard module hook 'hook-lxml.etree.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+2026-12-03T23:05:34.0633265Z 9423 INFO: Processing standard module hook 'hook-xml.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks'
+2026-12-03T23:05:34.0780770Z 9437 INFO: Processing standard module hook 'hook-xml.etree.cElementTree.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks'
+2026-12-03T23:05:34.7479054Z 10106 INFO: Processing standard module hook 'hook-docx.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+2026-12-03T23:05:34.8169054Z 10176 INFO: Processing pre-safe-import-module hook 'hook-typing_extensions.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+2026-12-03T23:05:34.8173947Z 10176 INFO: SetuptoolsInfo: initializing cached setuptools info...
+2026-12-03T23:05:35.8109516Z 11169 INFO: Processing standard module hook 'hook-multiprocessing.util.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks'
+2026-12-03T23:05:36.8348082Z 12194 INFO: Processing standard module hook 'hook-PySide6.QtSvg.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks'
+2026-12-03T23:05:37.0798387Z 12437 INFO: Processing standard module hook 'hook-PySide6.QtTest.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks'
+2026-12-03T23:05:37.2056158Z 12565 INFO: Analyzing hidden import 'shiboken6._config'
+2026-12-03T23:05:37.2060668Z 12565 INFO: Analyzing hidden import 'shiboken6._git_shiboken_module_version'
+2026-12-03T23:05:37.2066667Z 12566 INFO: Processing module hooks (post-graph stage)...
+2026-12-03T23:05:37.6347023Z 12994 INFO: Processing standard module hook 'hook-difflib.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks'
+2026-12-03T23:05:37.9260533Z 13284 INFO: Processing standard module hook 'hook-sysconfig.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks'
+2026-12-03T23:05:38.2573786Z 13616 INFO: Processing standard module hook 'hook-lxml.isoschematron.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+2026-12-03T23:05:38.3069291Z 13666 INFO: Processing standard module hook 'hook-lxml.objectify.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+2026-12-03T23:05:38.3130061Z 13673 INFO: Performing binary vs. data reclassification (179 entries)
+2026-12-03T23:05:38.3380214Z 13696 INFO: Looking for ctypes DLLs
+2026-12-03T23:05:38.3502042Z 13708 INFO: Analyzing run-time hooks ...
+2026-12-03T23:05:38.3524881Z 13710 INFO: Including run-time hook 'pyi_rth_inspect.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks\\rthooks'
+2026-12-03T23:05:38.3544799Z 13712 INFO: Including run-time hook 'pyi_rth_pyside6.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks\\rthooks'
+2026-12-03T23:05:38.3558730Z 13714 INFO: Processing pre-find-module-path hook 'hook-_pyi_rth_utils.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks\\pre_find_module_path'
+2026-12-03T23:05:38.3569986Z 13716 INFO: Processing standard module hook 'hook-_pyi_rth_utils.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks'
+2026-12-03T23:05:38.3588887Z 13718 INFO: Including run-time hook 'pyi_rth_pkgutil.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks\\rthooks'
+2026-12-03T23:05:38.3602710Z 13718 INFO: Including run-time hook 'pyi_rth_multiprocessing.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks\\rthooks'
+2026-12-03T23:05:38.3697363Z 13729 INFO: Creating base_library.zip...
+2026-12-03T23:05:38.4122259Z 13772 INFO: Looking for dynamic libraries
+2026-12-03T23:05:38.9921872Z 14351 INFO: Extra DLL search directories (AddDllDirectory): ['C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\shiboken6']
+2026-12-03T23:05:40.3517903Z 14351 INFO: Extra DLL search directories (PATH): ['C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PySide6']
+2026-12-03T23:05:40.3518873Z 15711 WARNING: Library not found: could not resolve 'api-ms-win-core-winrt-error-l1-1-0.dll', dependency of 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\shiboken6\\vccorlib140.dll'.
+2026-12-03T23:05:40.3520330Z 15711 WARNING: Library not found: could not resolve 'api-ms-win-core-winrt-l1-1-0.dll', dependency of 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\shiboken6\\vccorlib140.dll'.
+2026-12-03T23:05:40.3522680Z 15712 WARNING: Library not found: could not resolve 'api-ms-win-core-winrt-string-l1-1-0.dll', dependency of 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\shiboken6\\vccorlib140.dll'.
+2026-12-03T23:05:40.3524926Z 15712 WARNING: Library not found: could not resolve 'api-ms-win-core-path-l1-1-0.dll', dependency of 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\python312.dll'.
+2026-12-03T23:05:40.3526858Z 15712 WARNING: Library not found: could not resolve 'api-ms-win-core-winrt-string-l1-1-0.dll', dependency of 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PySide6\\plugins\\platforms\\qwindows.dll'.
+2026-12-03T23:05:40.3528777Z 15712 WARNING: Library not found: could not resolve 'api-ms-win-shcore-scaling-l1-1-1.dll', dependency of 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PySide6\\plugins\\platforms\\qwindows.dll'.
+2026-12-03T23:05:40.3530798Z 15712 WARNING: Library not found: could not resolve 'api-ms-win-core-winrt-l1-1-0.dll', dependency of 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PySide6\\plugins\\platforms\\qwindows.dll'.
+2026-12-03T23:05:40.3532773Z 15713 WARNING: Library not found: could not resolve 'api-ms-win-core-winrt-string-l1-1-0.dll', dependency of 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PySide6\\plugins\\platforms\\qdirect2d.dll'.
+2026-12-03T23:05:40.3534633Z 15713 WARNING: Library not found: could not resolve 'api-ms-win-shcore-scaling-l1-1-1.dll', dependency of 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PySide6\\plugins\\platforms\\qdirect2d.dll'.
+2026-12-03T23:05:40.3536675Z 15713 WARNING: Library not found: could not resolve 'api-ms-win-core-winrt-l1-1-0.dll', dependency of 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PySide6\\plugins\\platforms\\qdirect2d.dll'.
+2026-12-03T23:05:40.3635776Z 15723 INFO: Warnings written to D:\a\construction-project-coordinator\construction-project-coordinator\build\ConstructionProjectCoordinator\warn-ConstructionProjectCoordinator.txt
+2026-12-03T23:05:40.4050908Z 15764 INFO: Graph cross-reference written to D:\a\construction-project-coordinator\construction-project-coordinator\build\ConstructionProjectCoordinator\xref-ConstructionProjectCoordinator.html
+2026-12-03T23:05:40.4330422Z 15792 INFO: checking PYZ
+2026-12-03T23:05:40.4331059Z 15792 INFO: Building PYZ because PYZ-00.toc is non existent
+2026-12-03T23:05:40.4331716Z 15792 INFO: Building PYZ (ZlibArchive) D:\a\construction-project-coordinator\construction-project-coordinator\build\ConstructionProjectCoordinator\PYZ-00.pyz
+2026-12-03T23:05:41.0223680Z 16380 INFO: Building PYZ (ZlibArchive) D:\a\construction-project-coordinator\construction-project-coordinator\build\ConstructionProjectCoordinator\PYZ-00.pyz completed successfully.
+2026-12-03T23:05:41.0514984Z 16410 INFO: checking PKG
+2026-12-03T23:05:41.0515962Z 16410 INFO: Building PKG because PKG-00.toc is non existent
+2026-12-03T23:05:41.0516592Z 16410 INFO: Building PKG (CArchive) ConstructionProjectCoordinator.pkg
+2026-12-03T23:05:55.8880425Z 31246 INFO: Building PKG (CArchive) ConstructionProjectCoordinator.pkg completed successfully.
+2026-12-03T23:05:55.8929712Z 31252 INFO: Bootloader C:\hostedtoolcache\windows\Python\3.12.10\x64\Lib\site-packages\PyInstaller\bootloader\Windows-64bit-intel\runw.exe
+2026-12-03T23:05:55.8930292Z 31252 INFO: checking EXE
+2026-12-03T23:05:55.8930627Z 31252 INFO: Building EXE because EXE-00.toc is non existent
+2026-12-03T23:05:55.8931038Z 31252 INFO: Building EXE from EXE-00.toc
+2026-12-03T23:05:55.8932227Z 31252 INFO: Copying bootloader EXE to D:\a\construction-project-coordinator\construction-project-coordinator\dist\ConstructionProjectCoordinator.exe
+2026-12-03T23:05:55.8950825Z 31254 INFO: Copying icon to EXE
+2026-12-03T23:05:55.8966322Z 31256 INFO: Copying version information to EXE
+2026-12-03T23:05:55.8999208Z 31259 INFO: Copying 0 resources to EXE
+2026-12-03T23:05:55.8999528Z 31259 INFO: Embedding manifest in EXE
+2026-12-03T23:05:55.9014008Z 31261 INFO: Appending PKG archive to EXE
+2026-12-03T23:05:55.9280891Z 31286 INFO: Fixing EXE headers
+2026-12-03T23:05:56.3382188Z 31698 INFO: Building EXE from EXE-00.toc completed successfully.
+2026-12-03T23:05:56.3434134Z 31701 INFO: Build complete! The results are available in: D:\a\construction-project-coordinator\construction-project-coordinator\dist
+2026-12-03T23:05:56.5087727Z ##[group]Run python scripts/portable_build.py stage release
+2026-12-03T23:05:56.5088135Z [36;1mpython scripts/portable_build.py stage release[0m
+2026-12-03T23:05:56.5145170Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-03T23:05:56.5146141Z env:
+2026-12-03T23:05:56.5146374Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-03T23:05:56.5146753Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.12.10\x64/lib/pkgconfig
+2026-12-03T23:05:56.5147122Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-03T23:05:56.5147470Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-03T23:05:56.5147798Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-03T23:05:56.5148050Z ##[endgroup]
+2026-12-03T23:05:57.0185915Z ##[group]Run python scripts/portable_build.py zip-check release
+2026-12-03T23:05:57.0186352Z [36;1mpython scripts/portable_build.py zip-check release[0m
+2026-12-03T23:05:57.0244554Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-03T23:05:57.0244844Z env:
+2026-12-03T23:05:57.0245079Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-03T23:05:57.0245461Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.12.10\x64/lib/pkgconfig
+2026-12-03T23:05:57.0245843Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-03T23:05:57.0246171Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-03T23:05:57.0246485Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-03T23:05:57.0246743Z ##[endgroup]
+2026-12-03T23:06:11.8102214Z ##[group]Run python scripts/portable_build.py verify release
+2026-12-03T23:06:11.8102638Z [36;1mpython scripts/portable_build.py verify release[0m
+2026-12-03T23:06:11.8158430Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-03T23:06:11.8158716Z env:
+2026-12-03T23:06:11.8158941Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-03T23:06:11.8159315Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.12.10\x64/lib/pkgconfig
+2026-12-03T23:06:11.8159680Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-03T23:06:11.8159999Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-03T23:06:11.8160330Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-03T23:06:11.8160755Z ##[endgroup]
+2026-12-03T23:06:38.4404448Z ##[group]Run python scripts/windows_installer.py build
+2026-12-03T23:06:38.4404842Z [36;1mpython scripts/windows_installer.py build[0m
+2026-12-03T23:06:38.4461670Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-03T23:06:38.4461967Z env:
+2026-12-03T23:06:38.4462190Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-03T23:06:38.4462568Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.12.10\x64/lib/pkgconfig
+2026-12-03T23:06:38.4462932Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-03T23:06:38.4463260Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-03T23:06:38.4463581Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-03T23:06:38.4463836Z ##[endgroup]
+2026-12-03T23:06:38.9327952Z Inno Setup 6 Command-Line Compiler
+2026-12-03T23:06:38.9328470Z Copyright (C) 1997-2026 Jordan Russell. All rights reserved.
+2026-12-03T23:06:38.9329281Z Portions Copyright (C) 2000-2026 Martijn Laan. All rights reserved.
+2026-12-03T23:06:38.9329829Z Portions Copyright (C) 2001-2004 Alex Yackimoff. All rights reserved.
+2026-12-03T23:06:38.9330272Z https://www.innosetup.com
+2026-12-03T23:06:38.9330444Z 
+2026-12-03T23:06:39.0422905Z Compiler engine version: Inno Setup 6.7.1
+2026-12-03T23:06:39.0423223Z Non-commercial use only
+2026-12-03T23:06:39.0423346Z 
+2026-12-03T23:06:39.1299231Z Preprocessing
+2026-12-03T23:06:39.1300861Z    Reading file: c:\program files (x86)\inno setup 6\ISPPBuiltins.iss
+2026-12-03T23:06:39.1345902Z Parsing [Setup] section, line 6
+2026-12-03T23:06:39.1346240Z Parsing [Setup] section, line 7
+2026-12-03T23:06:39.1346534Z Parsing [Setup] section, line 8
+2026-12-03T23:06:39.1346807Z Parsing [Setup] section, line 9
+2026-12-03T23:06:39.1347463Z Parsing [Setup] section, line 10
+2026-12-03T23:06:39.1347766Z Parsing [Setup] section, line 11
+2026-12-03T23:06:39.1348039Z Parsing [Setup] section, line 12
+2026-12-03T23:06:39.1348362Z Parsing [Setup] section, line 13
+2026-12-03T23:06:39.1348557Z Parsing [Setup] section, line 14
+2026-12-03T23:06:39.1348765Z Parsing [Setup] section, line 15
+2026-12-03T23:06:39.1348950Z Parsing [Setup] section, line 16
+2026-12-03T23:06:39.1349132Z Parsing [Setup] section, line 17
+2026-12-03T23:06:39.1349310Z Parsing [Setup] section, line 18
+2026-12-03T23:06:39.1349573Z Parsing [Setup] section, line 19
+2026-12-03T23:06:39.1349991Z Parsing [Setup] section, line 20
+2026-12-03T23:06:39.1350186Z Parsing [Setup] section, line 21
+2026-12-03T23:06:39.1350373Z Parsing [Setup] section, line 22
+2026-12-03T23:06:39.1350566Z Parsing [Setup] section, line 23
+2026-12-03T23:06:39.1350750Z Parsing [Setup] section, line 24
+2026-12-03T23:06:39.1350930Z Parsing [Setup] section, line 25
+2026-12-03T23:06:39.1351115Z Parsing [Setup] section, line 26
+2026-12-03T23:06:39.1351384Z Parsing [Setup] section, line 27
+2026-12-03T23:06:39.1351646Z Parsing [Setup] section, line 28
+2026-12-03T23:06:39.1352255Z Creating output directory: D:\a\construction-project-coordinator\construction-project-coordinator\installer-output
+2026-12-03T23:06:39.1353153Z Reading file (WizardImageFile)
+2026-12-03T23:06:39.1353811Z    Reading file: D:\a\construction-project-coordinator\construction-project-coordinator\installer\..\build\branding\wizard.bmp
+2026-12-03T23:06:39.1354422Z Reading file (WizardSmallImageFile)
+2026-12-03T23:06:39.1354974Z    Reading file: D:\a\construction-project-coordinator\construction-project-coordinator\installer\..\build\branding\wizard-small.bmp
+2026-12-03T23:06:39.1355558Z Preparing Setup program executable
+2026-12-03T23:06:39.3929120Z    Verification successful
+2026-12-03T23:06:39.3962446Z    Updating icons (Setup.e32)
+2026-12-03T23:06:39.4040798Z    Updating version info (Setup.e32)
+2026-12-03T23:06:39.4053475Z Determining language code pages
+2026-12-03T23:06:39.4053945Z    Reading file: c:\program files (x86)\inno setup 6\Default.isl
+2026-12-03T23:06:39.4062704Z    Messages in script file
+2026-12-03T23:06:39.4064673Z Reading default messages from Default.isl
+2026-12-03T23:06:39.4067777Z Parsing [LangOptions], [Messages], and [CustomMessages] sections
+2026-12-03T23:06:39.4068162Z    Reading file: c:\program files (x86)\inno setup 6\Default.isl
+2026-12-03T23:06:39.4069537Z    Messages in script file
+2026-12-03T23:06:39.4070556Z Reading [Code] section
+2026-12-03T23:06:39.4070801Z Parsing [Tasks] section, line 30
+2026-12-03T23:06:39.4071480Z Parsing [Tasks] section, line 31
+2026-12-03T23:06:39.4071999Z Parsing [Icons] section, line 38
+2026-12-03T23:06:39.4072361Z Parsing [Icons] section, line 39
+2026-12-03T23:06:39.4072677Z Parsing [Registry] section, line 41
+2026-12-03T23:06:39.4072999Z Parsing [Registry] section, line 42
+2026-12-03T23:06:39.4073329Z Parsing [Registry] section, line 43
+2026-12-03T23:06:39.4073667Z Parsing [Registry] section, line 44
+2026-12-03T23:06:39.4073987Z Parsing [Run] section, line 46
+2026-12-03T23:06:39.4074298Z Parsing [Files] section, line 33
+2026-12-03T23:06:39.4074631Z Parsing [Files] section, line 34
+2026-12-03T23:06:39.4074931Z Parsing [Files] section, line 35
+2026-12-03T23:06:39.4075232Z Parsing [Files] section, line 36
+2026-12-03T23:06:39.4075520Z Creating setup files
+2026-12-03T23:06:39.4663158Z    Verification successful
+2026-12-03T23:06:39.4672501Z    Updating icons (Setup.exe)
+2026-12-03T23:06:39.4707066Z    Compressing: D:\a\construction-project-coordinator\construction-project-coordinator\installer\..\release\ConstructionProjectCoordinator.exe
+2026-12-03T23:06:46.5963833Z    Compressing: D:\a\construction-project-coordinator\construction-project-coordinator\installer\..\release\README.md
+2026-12-03T23:06:46.5970557Z    Compressing: D:\a\construction-project-coordinator\construction-project-coordinator\installer\..\release\CHANGELOG.md
+2026-12-03T23:06:46.5973240Z    Compressing: D:\a\construction-project-coordinator\construction-project-coordinator\installer\..\release\SHA256SUMS.json
+2026-12-03T23:06:46.9508797Z    Compressing Setup program executable
+2026-12-03T23:06:47.3959884Z    Updating version info (Setup.exe)
+2026-12-03T23:06:47.3960249Z    Updating manifest (Setup.exe)
+2026-12-03T23:06:47.3961341Z 
+2026-12-03T23:06:47.3963462Z 
+2026-12-03T23:06:47.3963715Z Successful compile (8.344 sec). Resulting Setup program filename is:
+2026-12-03T23:06:47.3964412Z D:\a\construction-project-coordinator\construction-project-coordinator\installer-output\ConstructionProjectCoordinator-1.15.0-Setup.exe
+2026-12-03T23:06:47.5500606Z ##[group]Run python scripts/windows_installer.py verify
+2026-12-03T23:06:47.5501014Z [36;1mpython scripts/windows_installer.py verify[0m
+2026-12-03T23:06:47.5556540Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-03T23:06:47.5556822Z env:
+2026-12-03T23:06:47.5557231Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-03T23:06:47.5557621Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.12.10\x64/lib/pkgconfig
+2026-12-03T23:06:47.5557996Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-03T23:06:47.5558316Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-03T23:06:47.5558627Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-03T23:06:47.5559172Z ##[endgroup]
+2026-12-03T23:07:21.1900909Z {"version": "1.15.0", "publisher": "Haluvo LLC", "installer": "ConstructionProjectCoordinator-1.15.0-Setup.exe", "sha256": "9b870673e4ca8e86b65cf7bacb9cc148dae16ed074cb314ea7317a999922b6d9", "silent_install": true, "upgrade": true, "start_menu_shortcut": true, "icon_and_version_resources": true, "optional_file_association": true, "isolated_offscreen_smoke": true, "isolated_native_windows_smoke": true, "uninstall": true, "project_database_documents_backups_preserved": true, "unsigned": true}
+2026-12-03T23:07:21.2994392Z ##[group]Run python scripts/windows_installer.py manifest
+2026-12-03T23:07:21.2994808Z [36;1mpython scripts/windows_installer.py manifest[0m
+2026-12-03T23:07:21.3052544Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-03T23:07:21.3052827Z env:
+2026-12-03T23:07:21.3053047Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-03T23:07:21.3053425Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.12.10\x64/lib/pkgconfig
+2026-12-03T23:07:21.3053790Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-03T23:07:21.3054114Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-03T23:07:21.3054445Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-03T23:07:21.3054692Z ##[endgroup]
+2026-12-03T23:07:21.8006032Z ##[group]Run actions/upload-artifact@v6.0.0
+2026-12-03T23:07:21.8006316Z with:
+2026-12-03T23:07:21.8006552Z   name: ConstructionProjectCoordinator-1.15.0-Windows-review
+2026-12-03T23:07:21.8006852Z   path: release/*
+2026-12-03T23:07:21.8007021Z   retention-days: 90
+2026-12-03T23:07:21.8007185Z   if-no-files-found: error
+2026-12-03T23:07:21.8007366Z   compression-level: 6
+2026-12-03T23:07:21.8007530Z   overwrite: false
+2026-12-03T23:07:21.8007690Z   include-hidden-files: false
+2026-12-03T23:07:21.8007877Z env:
+2026-12-03T23:07:21.8008082Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-03T23:07:21.8008447Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.12.10\x64/lib/pkgconfig
+2026-12-03T23:07:21.8008804Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-03T23:07:21.8009120Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-03T23:07:21.8009461Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-03T23:07:21.8009702Z ##[endgroup]
+2026-12-03T23:07:21.9714129Z With the provided path, there will be 4 files uploaded
+2026-12-03T23:07:21.9718183Z Artifact name is valid!
+2026-12-03T23:07:21.9719925Z Root directory input is valid!
+2026-12-03T23:07:22.2168806Z Beginning upload of artifact content to blob storage
+2026-12-03T23:07:22.6799505Z Uploaded bytes 8388608
+2026-12-03T23:07:22.8967241Z Uploaded bytes 16777216
+2026-12-03T23:07:23.1005907Z Uploaded bytes 25165824
+2026-12-03T23:07:23.2499839Z Uploaded bytes 33554432
+2026-12-03T23:07:23.4375888Z Uploaded bytes 41943040
+2026-12-03T23:07:23.6758348Z Uploaded bytes 50331648
+2026-12-03T23:07:23.8725273Z Uploaded bytes 56785537
+2026-12-03T23:07:23.8900370Z Finished uploading artifact content to blob storage!
+2026-12-03T23:07:23.8903323Z SHA256 digest of uploaded artifact zip is 960a67ce9a9a1f5ec29a752c39f38605ce067d27d74a76befa6fd9ee514956a2
+2026-12-03T23:07:23.8905229Z Finalizing artifact upload
+2026-12-03T23:07:24.2493916Z Artifact ConstructionProjectCoordinator-1.15.0-Windows-review.zip successfully finalized. Artifact ID 15783306570
+2026-12-03T23:07:24.2495103Z Artifact ConstructionProjectCoordinator-1.15.0-Windows-review has been successfully uploaded! Final size is 56785537 bytes. Artifact ID is 15783306570
+2026-12-03T23:07:24.2504011Z Artifact download URL: https://github.com/felixzax/construction-project-coordinator/actions/runs/47222628367/artifacts/15783306570
+2026-12-03T23:07:24.2778787Z ##[group]Run actions/upload-artifact@v6.0.0
+2026-12-03T23:07:24.2779077Z with:
+2026-12-03T23:07:24.2779322Z   name: ConstructionProjectCoordinator-1.15.0-Windows-installer
+2026-12-03T23:07:24.2779635Z   path: installer-output/*
+2026-12-03T23:07:24.2779817Z   retention-days: 90
+2026-12-03T23:07:24.2779986Z   if-no-files-found: error
+2026-12-03T23:07:24.2780315Z   compression-level: 6
+2026-12-03T23:07:24.2780485Z   overwrite: false
+2026-12-03T23:07:24.2780653Z   include-hidden-files: false
+2026-12-03T23:07:24.2780831Z env:
+2026-12-03T23:07:24.2781039Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-03T23:07:24.2781411Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.12.10\x64/lib/pkgconfig
+2026-12-03T23:07:24.2781790Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-03T23:07:24.2782111Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-03T23:07:24.2782448Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-03T23:07:24.2782695Z ##[endgroup]
+2026-12-03T23:07:24.4346080Z With the provided path, there will be 4 files uploaded
+2026-12-03T23:07:24.4349897Z Artifact name is valid!
+2026-12-03T23:07:24.4351342Z Root directory input is valid!
+2026-12-03T23:07:24.6405846Z Beginning upload of artifact content to blob storage
+2026-12-03T23:07:25.0750730Z Uploaded bytes 8388608
+2026-12-03T23:07:25.2817601Z Uploaded bytes 16777216
+2026-12-03T23:07:25.4672929Z Uploaded bytes 25165824
+2026-12-03T23:07:25.6278366Z Uploaded bytes 33554432
+2026-12-03T23:07:25.8474597Z Uploaded bytes 41943040
+2026-12-03T23:07:26.0651289Z Uploaded bytes 50331648
+2026-12-03T23:07:26.2445047Z Uploaded bytes 58067049
+2026-12-03T23:07:26.2618734Z Finished uploading artifact content to blob storage!
+2026-12-03T23:07:26.2622125Z SHA256 digest of uploaded artifact zip is 7ae234821f3cc5febb1c4cab7a0352f85c2835a81c16256addad2e009caf590c
+2026-12-03T23:07:26.2624492Z Finalizing artifact upload
+2026-12-03T23:07:26.5987009Z Artifact ConstructionProjectCoordinator-1.15.0-Windows-installer.zip successfully finalized. Artifact ID 15783391440
+2026-12-03T23:07:26.5988119Z Artifact ConstructionProjectCoordinator-1.15.0-Windows-installer has been successfully uploaded! Final size is 58067049 bytes. Artifact ID is 15783391440
+2026-12-03T23:07:26.5997270Z Artifact download URL: https://github.com/felixzax/construction-project-coordinator/actions/runs/47222628367/artifacts/15783391440
+2026-12-03T23:07:26.6343436Z Post job cleanup.
+2026-12-03T23:07:26.7737153Z Cache hit occurred on the primary key setup-python-Windows-x64-python-3.12.10-pip-f93ef56609866169ea7980bf69ec3db1c7cca70c5eb1bffe30b8360e2219dda7, not saving cache.
+2026-12-03T23:07:26.8011628Z Post job cleanup.
+2026-12-03T23:07:26.9649018Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-03T23:07:27.0000179Z git version 2.56.1.windows.1
+2026-12-03T23:07:27.0062300Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-03T23:07:27.0467535Z Removing SSH command configuration
+2026-12-03T23:07:27.6125723Z Removing HTTP extra header
+2026-12-03T23:07:28.1638994Z includeif.gitdir:D:/a/construction-project-coordinator/construction-project-coordinator/.git.path
+2026-12-03T23:07:28.1640108Z includeif.gitdir:D:/a/construction-project-coordinator/construction-project-coordinator/.git/worktrees/*.path
+2026-12-03T23:07:28.1640765Z includeif.gitdir:/github/workspace/.git.path
+2026-12-03T23:07:28.1641090Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-03T23:07:28.9471028Z Cleaning up orphan processes

@@ -1,0 +1,20 @@
+{
+  "version": "1.15.0",
+  "publisher": "Haluvo LLC",
+  "tested_commit": "541826e125e7647dc660b88850343c9ced16f93e",
+  "run_id": 47222628367,
+  "run_url": "https://github.com/felixzax/construction-project-coordinator/actions/runs/47222628367",
+  "conclusion": "success",
+  "windows_tests": 443,
+  "windows_test_seconds": 420.82,
+  "installer_artifact_id": 15783391440,
+  "portable_artifact_id": 15783306570,
+  "installer_artifact_sha256": "7ae234821f3cc5febb1c4cab7a0352f85c2835a81c16256addad2e009caf590c",
+  "portable_artifact_sha256": "960a67ce9a9a1f5ec29a752c39f38605ce067d27d74a76befa6fd9ee514956a2",
+  "setup_sha256": "9b870673e4ca8e86b65cf7bacb9cc148dae16ed074cb314ea7317a999922b6d9",
+  "isolated_native_and_offscreen": true,
+  "downloaded_portable_verified": true,
+  "downloaded_installer_lifecycle_verified": true,
+  "unsigned": true,
+  "artifact_expiry": "2027-03-03T22:57:01Z"
+}

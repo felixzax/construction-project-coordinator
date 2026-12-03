@@ -1,0 +1,16 @@
+{
+  "version": "1.15.0",
+  "publisher": "Haluvo LLC",
+  "installer": "ConstructionProjectCoordinator-1.15.0-Setup.exe",
+  "sha256": "9b870673e4ca8e86b65cf7bacb9cc148dae16ed074cb314ea7317a999922b6d9",
+  "silent_install": true,
+  "upgrade": true,
+  "start_menu_shortcut": true,
+  "icon_and_version_resources": true,
+  "optional_file_association": true,
+  "isolated_offscreen_smoke": true,
+  "isolated_native_windows_smoke": true,
+  "uninstall": true,
+  "project_database_documents_backups_preserved": true,
+  "unsigned": true
+}
