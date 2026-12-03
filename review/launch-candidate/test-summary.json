@@ -1,0 +1,21 @@
+{
+  "version": "1.15.0",
+  "publisher": "Haluvo LLC",
+  "schema": 13,
+  "tested_commit": "541826e125e7647dc660b88850343c9ced16f93e",
+  "linux": {
+    "passed": 443,
+    "seconds": 87.1,
+    "source_smoke_exit_code": 0
+  },
+  "windows": {
+    "passed": 443,
+    "seconds": 420.82,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "run_url": "https://github.com/felixzax/construction-project-coordinator/actions/runs/47222628367",
+  "schema12_empty_and_populated_copy_migration": true,
+  "raw_schema12_rollback": true
+}

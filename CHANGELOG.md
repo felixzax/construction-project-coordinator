@@ -1,5 +1,49 @@
 # Changelog
 
+## 1.15.0 — 2026-12-03 (launch candidate)
+
+- Set publisher/Windows company metadata to Haluvo LLC without moving the existing local data folder. Added optional .cpcpack association to Setup.
+- Added selected-project handoff snapshots, separate editable working copies, recent-copy reopening, package inspection and explicit comparison with potential-conflict flags. Financial sections are omitted by default; no silent merges or office-database replacement.
+- Added contractor assignments with optional contractor project number or email, and Email Evidence with screenshot capture instructions, clipboard images, original files, evidence indexes and follow-up tasks.
+- Added payable/receivable applications, retainage/release, partial-payment tracking, per-currency cash views, custom cost codes and additional-uncommitted-cost forecasts without duplicating receipt budget costs.
+- Upgraded to schema 13 with pre-upgrade copy, project UUID and five business tables; migration/rollback tests retain original rows and navigation preferences. Regulatory tables unchanged.
+
+## 1.14.0 — 2026-12-03 (review build)
+
+- Added an original app logo, Windows icon/version resources, branded per-user Inno Setup installer, Start menu and optional desktop shortcut, and uninstall support preserving local project data. The build remains unsigned.
+- Added Proposals with CRUD, files, status/deadline tracking and CSV/DOCX exports using existing register storage. Made Rebates easier to find, including a Show Rebates shortcut when hidden.
+- Sidebar selections now open section windows automatically when enabled. Replaced the workspace checkbox with a theme-matching switch button; fixed mode keeps all sections in the main area.
+- Updated GitHub actions to verified Node.js 24 releases; added install/upgrade/launch/uninstall checks and exact-downloaded-installer verification.
+
+## 1.13.0 — 2026-12-03 (review build)
+
+- Added optional collapsed City / County Contacts per permit, with directory names, department, phone/email, editing, unlinking, CSV/DOCX exports and recoverable forms. No schema change.
+- Added top Jump to shortcuts (Ctrl+K) for visible sections and nested tabs.
+- Added a Separate windows switch below the theme control, section pop-out windows and return/reset to the fixed workspace. Windows share the selected project and live data.
+
+## 1.12.2 — 2026-12-02 (review build)
+
+- Clarified the existing Rebates & Incentives section with a New rebate action and an explicitly editable Type of rebate field.
+- Added rebate-specific labels for name, provider and estimated/approved/received amounts. Existing rebate records and custom types remain compatible; no schema change.
+
+## 1.12.1 — 2026-11-21 (review build)
+
+- Added per-section sidebar color markers with presets, custom color picker and per-section/all-section reset.
+- Added optional suggested colors for all categories, including hidden categories.
+- Persisted colors across projects in the local appearance settings while retaining theme, hide/restore and drag/reorder behavior. No database/schema changes.
+
+## 1.12.0 — 2026-11-20 (review build)
+
+- Added optional Regulatory & Permits: isolated City/County templates, confirmed context swaps, cycles, checklist provenance, warnings and manual revision guidance.
+- Added Person Responsible for Seal linked to Contacts, with discipline/notes and no signature/certificate storage.
+- Added manual Water Board site coverage, roles, filings, annual periods, inspections and dated rules/checklists.
+- Added manual EPA R-factor period arithmetic, exact Decimal sum, stale-input tracking, leap-year verification flags and optional R×K×LS. No EPA/SMARTS API or submissions.
+- Enforced local COI reason/LRP/DAR/eAuthorization blockers and logged warning overrides; retained historical certifier snapshots.
+- Added per-list/compliance CSV/DOCX, printable project reports and appropriately tagged department/dashboard/timeline integration.
+- Added schema 12 migration with pre-upgrade safety copy; later regulatory work adds no further tables or columns. Existing records and sidebar settings/orders are preserved.
+- Bundled dated official sources; unknown/conflicting requirements remain Verify. Kept originals/working copies, backup/recovery and privacy warnings.
+- Review artifacts build only after Windows tests, with both catalogs and isolated frozen-executable verification. No merge or GitHub Release publication is automatic.
+
 ## 1.11.0 — 2026-11-20
 
 - Added Work Orders with adjacent job valuation and permit-fee entry/list columns, currency, valuation basis and fee status.

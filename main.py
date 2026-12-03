@@ -1,4 +1,5 @@
 import sys
+from contextlib import closing
 
 
 def smoke_test():
@@ -16,8 +17,20 @@ def smoke_test():
             store.seed()
             window = Window(store)
             window.show()
+            from cpc.section_colors import COLOR_ROLE
+            from cpc import __version__
+            if not window.windowTitle().endswith(__version__):
+                raise RuntimeError('Displayed version does not match package version')
+            if window.windowIcon().isNull():
+                raise RuntimeError('Application branding icon is missing')
+            window.set_section_color('Tasks','#60a5fa')
+            if window.nav_item('Tasks').data(COLOR_ROLE)!='#60a5fa':
+                raise RuntimeError('Section color persistence smoke check failed')
+            window.set_section_color('Tasks',None)
             app.processEvents()
             for index in range(window.nav.count()):
+                if window.nav.item(index).isHidden():
+                    continue
                 window.nav.setCurrentRow(index)
                 app.processEvents()
                 if window.stack.currentIndex() != window.navigation.index(window.nav.item(index).data(Qt.UserRole)):
@@ -317,6 +330,52 @@ def smoke_test():
             from cpc.theme import saved_theme
             if saved_theme(window.appearance_settings) != 'dark' or len(store.all('projects')) != before_count:
                 raise RuntimeError('Appearance persistence/data smoke check failed')
+            # Verify both bundled catalogs, manual R arithmetic and seal metadata
+            # in the actual frozen executable, in addition to Python unit tests.
+            from cpc.water_board import water_catalog
+            from cpc.city_permits import catalog as city_catalog, CITY, metadata
+            if not water_catalog()['items'] or not city_catalog()['items']:
+                raise RuntimeError('Bundled regulatory catalogs are missing')
+            reg_pid=store.save('projects',dict(name='Regulatory smoke project'))
+            seal_contact=store.save('contacts',dict(name='Fictional seal professional'))
+            permit_id=store.configure_city_permit(dict(project_id=reg_pid,title='Smoke permit',jurisdiction_key=CITY,occupancy_type='Commercial',work_type='New Construction',permit_family='Building',seal_contact_id=seal_contact,seal_discipline='Structural'))
+            if metadata(store.city_details(permit_id))['seal_person_name']!='Fictional seal professional':
+                raise RuntimeError('Seal contact smoke check failed')
+            store.set_regulatory_settings(reg_pid,cgp_subject='Yes')
+            site_id=store.save('reg_wb_sites',dict(project_id=reg_pid,construction_start='2020-11-01',final_stabilization='2022-12-28'))
+            store.generate_water_periods(site_id)
+            for period,value in zip(store.water_periods(site_id),['45.49','45.49','14.16']):
+                store.save_r_period(dict(r_value_text=value),period['id'])
+            if store.water_r_summary(site_id)['total']!='105.14':
+                raise RuntimeError('R-factor frozen arithmetic smoke check failed')
+            write_docx(Path(folder)/'compliance.docx','Compliance',store.compliance_rows(reg_pid))
+            if '105.14' not in store.report(reg_pid):
+                raise RuntimeError('Compliance report smoke check failed')
+            # Same live section moves between hosts; no second database connection.
+            page=window.workspace_pages['Tasks']
+            window.separate_windows.setChecked(True)
+            window.detach_section('Tasks')
+            app.processEvents()
+            if window.tables['Tasks'].window()!=window.section_windows['Tasks']['window']:
+                raise RuntimeError('Detached section smoke check failed')
+            window.separate_windows.setChecked(False)
+            if window.section_windows or window.stack.widget(window.navigation.index('Tasks')) is not page:
+                raise RuntimeError('Fixed workspace reset smoke check failed')
+            if window.agency_group.isChecked():
+                raise RuntimeError('Optional agency contacts must start collapsed')
+            # Local handoff and cash controls exercise the shipped modules/resources.
+            evidence=store.save('email_evidence',dict(project_id=reg_pid,title='Frozen email evidence',sender='example@example.com',instructions='Review the fictional scope',captured_by='Office example',captured_on='2026-12-03'))
+            application=store.save('payment_applications',dict(project_id=reg_pid,title='Frozen progress claim',status='Approved',gross_amount='100',retainage_amount='10',evidence_id=evidence))
+            store.save('payment_entries',dict(project_id=reg_pid,title='Frozen partial payment',application_id=application,amount='30',paid_date='2026-12-03'))
+            if next(r for r in store.payment_rows() if r['id']==application)['balance']!='60.00':
+                raise RuntimeError('Frozen payment/retainage arithmetic failed')
+            from cpc.project_package import export_project,open_package
+            handoff=Path(folder)/'frozen.cpcpack'
+            export_project(store,reg_pid,handoff,include_financial=True,record_export=False)
+            open_package(handoff,Path(folder)/'working-copy')
+            with closing(Store(Path(folder)/'working-copy'/'coordinator.sqlite3').db) as copied:
+                if copied.execute('SELECT COUNT(*) FROM projects').fetchone()[0]!=1:
+                    raise RuntimeError('Frozen selected-project handoff failed')
             window.close()
             app.processEvents()
         finally:

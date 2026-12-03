@@ -24,15 +24,16 @@ from .permit_ui import PermitUI
 from .development_ui import DevelopmentUI, NAVIGATION, EXTRA_OPTIONS
 from .development import line_totals
 
-VERSION='1.11.0'
+from . import __version__ as VERSION
 OPTIONS={'phase':['Planning','Design','Permitting','Construction','Inspection','Closeout'],'priority':['Low','Normal','High','Urgent'],'category':['Architectural Plans','Engineering Drawings','Permit','Cut Sheet','Estimate','Approval','CAD File','BIM Model','Site Plan','Survey','Specification','Shop Drawing','As-Built','Other'],'role':['Architect','Engineer','Contractor','City Official','County Official','Business Owner','Electrical Engineer','Plumbing Engineer','Mechanical Engineer','Civil Engineer','Structural Engineer','Surveyor','Estimator','Supplier','Developer','Other']}
 class Form(QDialog):
  def __init__(self,parent,title,fields,record=None,choices=None):
   super().__init__(parent); self.setWindowTitle(title); self.resize(670,720); self.inputs={}; self.persist=None; self.persisted=False; self._draft_context=None; self._draft_timer=QTimer(self); self._draft_timer.setSingleShot(True); self._draft_timer.setInterval(750); self._draft_timer.timeout.connect(self.save_recovery_draft); self._draft_max_timer=QTimer(self); self._draft_max_timer.setSingleShot(True); self._draft_max_timer.setInterval(10000); self._draft_max_timer.timeout.connect(self.save_recovery_draft); layout=QVBoxLayout(self)
   scroll=QScrollArea(); scroll.setWidgetResizable(True); body=QWidget(); form=QFormLayout(body); scroll.setWidget(body); layout.addWidget(scroll)
   for key in fields:
+   if key=='portable_id':continue
    value=(record or {}).get(key,''); opts=(choices or {}).get(key,OPTIONS.get(key))
-   if key in ('kitchen','bathroom','occupied_work','accessibility','fire_sprinklers'):widget=AnswerChecks(value)
+   if key in ('kitchen','bathroom','occupied_work','accessibility','fire_sprinklers','reg_cgp_subject'):widget=AnswerChecks(value)
    elif opts is not None:
     widget=QComboBox()
     for item in opts:
@@ -41,13 +42,13 @@ class Form(QDialog):
     ix=widget.findData(value)
     if ix>=0: widget.setCurrentIndex(ix)
     elif value not in ('',None): widget.addItem(str(value),value); widget.setCurrentIndex(widget.count()-1)
-   elif key in ('archived','included','completed','requirements_reviewed','include_in_budget','hidden','is_required'): widget=QCheckBox(); widget.setChecked(bool(value))
-   elif key in ('notes','description','summary','requirements','scope','attendees','agenda','minutes','decisions','response','exclusions','schedule_notes','required_fix','resolution_notes','approval_notes','specifications','value','decision_notes','reimbursement_notes'):
+   elif key in ('archived','included','completed','requirements_reviewed','include_in_budget','hidden','is_required','if_applicable','erosion_enabled','water_recalculated','site_information_changed','risk_changed','inactive_status_changed','owner_information_changed','acreage_increased'): widget=QCheckBox(); widget.setChecked(bool(value))
+   elif key in ('instructions','body','findings','seal_notes','notes','description','summary','requirements','scope','attendees','agenda','minutes','decisions','response','exclusions','schedule_notes','required_fix','resolution_notes','approval_notes','specifications','value','decision_notes','reimbursement_notes'):
     widget=QTextEdit(); widget.setPlainText(str(value or '')); widget.setMaximumHeight(110)
    else:
     widget=QLineEdit(str(value or ''))
-    if key in ('deadline','follow_up','occurred','submitted','received','valid_until','meeting_date','receipt_date','review_date','reported_date','resolved_date','signed_date','start_date','end_date','approved_date','reimbursed_date','issued_date'): widget.setPlaceholderText('YYYY-MM-DD (blank allowed except required dates)')
-   labels={'job_valuation':'Job valuation','permit_fee':'Permit fee','valuation_basis':'Valuation basis','fee_status':'Permit fee status','issued_date':'Work order issue date','price':'Price of item / work','reviewer_id':'Reviewer contact','reviewed_by':'Reviewed by (name)','purchaser_name':'Purchased / supplied by','payment_responsibility':'Payment responsibility','reimbursement_amount':'Reimbursement portion (not an extra budget cost)','source_type':'Where the parts come from','reimbursed_date':'Reimbursement paid date','supplier_name':'Supplier / stock source','use_type':'Residential / commercial use','kitchen':'Will there be a kitchen?','bathroom':'Will there be bathrooms?','occupied_work':'Will the site remain occupied?','accessibility':'Accessibility work in scope?','fire_sprinklers':'Fire sprinklers in scope?','scope_item_id':'Related system / requirement','is_required':'Required custom information','hidden':'Hide from the normal systems list','specifications':'Specifications / installation details','energy_source':'Energy / fuel source','project_id':'Project','contact_id':'Responsible contact / bidder','designer_id':'Designer / consultant','meeting_id':'Related meeting','package_id':'Trade bid package','bid_id':'Bid estimate','labor_rate':'Labor hourly rate','material_unit_cost':'Material cost per unit','equipment_unit_cost':'Equipment cost per unit','subcontract_unit_cost':'Subcontract cost per unit','other_cost':'Other fixed cost','included':'Include in bid total','budget_id':'Budget category','contract_id':'Related contract','bid_id':'Source awarded bid','original_amount':'Original contract amount','base_amount':'Base budget allocation','contingency_amount':'Contingency allowance','include_in_budget':'Include actual price in budget costs','site_address':'Site address','location':'Exact spot / floor / room','required_fix':'Required fix / action','authority':'City / county / inspector','permit_id':'Related permit','estimated_amount':'Supplier estimated price','actual_amount':'Supplier actual price','status':'Status / approval','register_id':'Permit application','jurisdiction_name':'City / county name','requirements_url':'Application requirements link','application_url':'Application / portal link','requirements_reviewed':'Requirements page reviewed','source_url':'Requirement source link','completed':'Requirement ready','building_area':'Building / floor / area','tax_percent':'Material tax (%)','markup_percent':'Markup (%)','contingency_percent':'Contingency (%)','waste_percent':'Material waste (%)'}
+    if key in ('email_date','captured_on','paid_date','deadline','follow_up','occurred','submitted','received','valid_until','meeting_date','receipt_date','review_date','reported_date','resolved_date','signed_date','start_date','end_date','approved_date','reimbursed_date','issued_date'): widget.setPlaceholderText('YYYY-MM-DD (blank allowed except required dates)')
+   labels={'seal_contact_id':'Person Responsible for Seal','seal_discipline':'Seal discipline','seal_notes':'Seal responsibility notes (no signature files)','reg_cgp_subject':'Subject to CA Construction General Permit?','reg_jurisdiction':'Regulatory jurisdiction','job_valuation':'Job valuation','permit_fee':'Permit fee','valuation_basis':'Valuation basis','fee_status':'Permit fee status','issued_date':'Work order issue date','price':'Price of item / work','reviewer_id':'Reviewer contact','reviewed_by':'Reviewed by (name)','purchaser_name':'Purchased / supplied by','payment_responsibility':'Payment responsibility','reimbursement_amount':'Reimbursement portion (not an extra budget cost)','source_type':'Where the parts come from','reimbursed_date':'Reimbursement paid date','supplier_name':'Supplier / stock source','use_type':'Residential / commercial use','kitchen':'Will there be a kitchen?','bathroom':'Will there be bathrooms?','occupied_work':'Will the site remain occupied?','accessibility':'Accessibility work in scope?','fire_sprinklers':'Fire sprinklers in scope?','scope_item_id':'Related system / requirement','is_required':'Required custom information','hidden':'Hide from the normal systems list','specifications':'Specifications / installation details','energy_source':'Energy / fuel source','project_id':'Project','contact_id':'Responsible contact / bidder','designer_id':'Designer / consultant','meeting_id':'Related meeting','package_id':'Trade bid package','bid_id':'Bid estimate','labor_rate':'Labor hourly rate','material_unit_cost':'Material cost per unit','equipment_unit_cost':'Equipment cost per unit','subcontract_unit_cost':'Subcontract cost per unit','other_cost':'Other fixed cost','included':'Include in bid total','budget_id':'Budget category','contract_id':'Related contract','bid_id':'Source awarded bid','original_amount':'Original contract amount','base_amount':'Base budget allocation','contingency_amount':'Contingency allowance','include_in_budget':'Include actual price in budget costs','site_address':'Site address','location':'Exact spot / floor / room','required_fix':'Required fix / action','authority':'City / county / inspector','permit_id':'Related permit','estimated_amount':'Supplier estimated price','actual_amount':'Supplier actual price','status':'Status / approval','register_id':'Permit application','jurisdiction_name':'City / county name','requirements_url':'Application requirements link','application_url':'Application / portal link','requirements_reviewed':'Requirements page reviewed','source_url':'Requirement source link','completed':'Requirement ready','building_area':'Building / floor / area','tax_percent':'Material tax (%)','markup_percent':'Markup (%)','contingency_percent':'Contingency (%)','waste_percent':'Material waste (%)'}
    self.inputs[key]=widget; form.addRow(labels.get(key,key.replace('_',' ').title()),widget)
    if key=='file_path':
     browse=QPushButton('Choose document file…'); browse.clicked.connect(lambda _,w=widget:self.browse(w)); form.addRow('',browse)
@@ -81,7 +82,9 @@ class Form(QDialog):
   for widget in self.inputs.values():
    if isinstance(widget,QLineEdit): widget.textChanged.connect(self.schedule_draft)
    elif isinstance(widget,QTextEdit): widget.textChanged.connect(self.schedule_draft)
-   elif isinstance(widget,QComboBox): widget.currentIndexChanged.connect(self.schedule_draft)
+   elif isinstance(widget,QComboBox):
+    widget.currentIndexChanged.connect(self.schedule_draft)
+    if widget.isEditable():widget.editTextChanged.connect(self.schedule_draft)
    elif isinstance(widget,QCheckBox): widget.toggled.connect(self.schedule_draft)
    elif isinstance(widget,AnswerChecks):widget.changed.connect(self.schedule_draft)
  def schedule_draft(self,*args):
@@ -114,6 +117,8 @@ class Form(QDialog):
 class BaseWindow(QMainWindow):
  def __init__(self,store):
   super().__init__(); self.store=store; self.setWindowTitle(f'Construction Project Coordinator · {VERSION}'); self.resize(1280,800); self.tables={}; self.data={}; self.current='Dashboard'
+  from .branding import application_icon
+  self.setWindowIcon(application_icon())
   root=QWidget(); self.setCentralWidget(root); outer=QHBoxLayout(root)
   self.nav=SectionList(); self.nav.setFixedWidth(210); self.navigation=NAVIGATION; self.nav.addItems(NAVIGATION); self.nav.item(NAVIGATION.index('Documents')).setText('Plans & CAD'); self.nav.item(NAVIGATION.index('Receipts')).setText('Receipts & Parts'); outer.addWidget(self.nav)
   for i,title in enumerate(self.navigation):self.nav.item(i).setData(Qt.UserRole,title)
@@ -167,7 +172,7 @@ class BaseWindow(QMainWindow):
   keys=[k for k in preferred if k in keys]+[k for k in keys if k not in preferred]
   table.setColumnCount(len(keys)); table.setRowCount(len(rows)); table.setHorizontalHeaderLabels([({'supplier_name':'Supplier','status':'Approval','estimated_amount':'Estimated Price','actual_amount':'Actual Price','variance_amount':'Difference'}.get(k,k.replace('_',' ').title()) if title=='Receipts' else k.replace('_',' ').title()) for k in keys])
   for i,r in enumerate(rows):
-   overdue=bool(r.get('deadline') and r['deadline']<date.today().isoformat() and r.get('status') not in ('Completed','Approved','Resolved','Closed','Cancelled'))
+   overdue=bool(not r.get('_reg_no_overdue') and r.get('deadline') and r['deadline']<date.today().isoformat() and r.get('status') not in ('Completed','Approved','Resolved','Closed','Cancelled'))
    for j,key in enumerate(keys):
     value=('✓ Reviewed' if r.get(key) else 'Not reviewed') if key=='requirements_reviewed' else (r.get(key) if r.get(key) is not None else '')
     item=QTableWidgetItem(str(value)); table.setItem(i,j,item)
@@ -291,11 +296,37 @@ class BaseWindow(QMainWindow):
    if path and QMessageBox.question(self,'Replace local data?','Restore this backup and replace all current records? A safety backup will be created.')==QMessageBox.Yes: self.store.restore(path); self.refresh(); QMessageBox.information(self,'Restore complete','Database restored successfully.')
   self.guard(action)
 
-class Window(ThemeUI,WorkspaceUI,SidebarUI,ExportUI,RecoveryUI,ScopeUI,WorkOrderUI,ApprovalUI,FinanceUI,IssueUI,ReceiptUI,PermitUI,DevelopmentUI,BaseWindow):
+from .water_ui import WaterUI
+from .compliance_ui import ComplianceUI
+from .city_permit_ui import CityPermitUI
+from .regulatory_ui import RegulatoryUI
+
+from .business_ui import BusinessUI
+from .workspace_windows import WorkspaceWindowsUI
+from .agency_contacts import AgencyContactsUI
+
+class Window(WorkspaceWindowsUI,BusinessUI,WaterUI,ComplianceUI,AgencyContactsUI,CityPermitUI,RegulatoryUI,ThemeUI,WorkspaceUI,SidebarUI,ExportUI,RecoveryUI,ScopeUI,WorkOrderUI,ApprovalUI,FinanceUI,IssueUI,ReceiptUI,PermitUI,DevelopmentUI,BaseWindow):
  pass
 
 def main():
  app=QApplication(sys.argv); app.setOrganizationName('Construction Project Coordinator'); app.setApplicationName('Construction Project Coordinator'); app.setStyle('Fusion')
+ from .branding import application_icon
+ app.setWindowIcon(application_icon())
+ if sys.platform=='win32':
+  import ctypes
+  ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID('ConstructionProjectCoordinator.Desktop')
+ packages=[arg for arg in sys.argv[1:] if arg.lower().endswith('.cpcpack')]
+ if packages:
+  try:
+   from .project_package import inspect_package,open_package
+   import uuid
+   metadata=inspect_package(packages[0])
+   text='Open a separate editable copy of '+metadata['project_name']+'?\nPrepared by: '+metadata['prepared_by']+' (not authenticated)\nThis file is not encrypted. The current office database will not be replaced.'
+   if QMessageBox.question(None,'Review project handoff',text,QMessageBox.Yes|QMessageBox.No,QMessageBox.No)!=QMessageBox.Yes:return 0
+   destination=Path(QStandardPaths.writableLocation(QStandardPaths.AppLocalDataLocation))/'Handoffs'/uuid.uuid4().hex
+   open_package(packages[0],destination);os.environ['CPC_DATA_DIR']=str(destination)
+  except Exception as ex:
+   QMessageBox.critical(None,'Unable to open project package',str(ex));return 1
  path=Path(os.environ.get('CPC_DATA_DIR') or QStandardPaths.writableLocation(QStandardPaths.AppLocalDataLocation))/'coordinator.sqlite3'
  apply_theme(app,saved_theme(settings_for(path.parent)))
  lock=QLockFile(str(path)+'.lock'); path.parent.mkdir(parents=True,exist_ok=True); lock.setStaleLockTime(0)

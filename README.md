@@ -1,12 +1,95 @@
-# Construction Project Coordinator 1.11.0
+# Construction Project Coordinator 1.15.0
+
+Published by **Haluvo LLC**. This is a launch candidate for local project coordination and handoffs.
 
 A local Windows desktop workspace for construction and property development coordination, consultant disciplines, drawing registers, meetings and detailed bid estimates. Python 3.12, PySide6 and SQLite. No cloud subscription, email connection or account is required to use the app.
 
 ## Download and run
 
-**[Download Windows 1.11.0](https://github.com/felixzax/construction-project-coordinator/actions/runs/44827044894/artifacts/14674956843)** · [Successful build and test logs](https://github.com/felixzax/construction-project-coordinator/actions/runs/44827044894). All 297 Windows tests passed; the downloaded artifact passed checksum and isolated offscreen/native Windows launch checks.
+Open the [verified 1.15.0 Windows build](https://github.com/felixzax/construction-project-coordinator/actions/runs/47222628367) and download **ConstructionProjectCoordinator-1.15.0-Windows-installer** from Artifacts. Extract the ZIP, then run **ConstructionProjectCoordinator-1.15.0-Setup.exe** on Windows 10/11 x64. The installer adds Start menu, optional desktop shortcut and optional .cpcpack file association. It needs no admin account or separate Python installation. The app and installer publisher metadata is Haluvo LLC; they remain unsigned, so Windows may show an unknown-publisher prompt. Artifacts expire after 90 days. The portable Windows-review artifact is an alternative.
 
-Open [GitHub Actions](https://github.com/felixzax/construction-project-coordinator/actions/workflows/windows.yml), select a successful **Test and build Windows** run for version 1.11.0, and download **ConstructionProjectCoordinator-1.11.0-Windows**. GitHub may require sign-in for Actions downloads. Extract the downloaded ZIP **once** into a fresh folder and run `ConstructionProjectCoordinator.exe`. Version 1.11.0 is a standalone, single-file executable: Python and a companion `_internal` folder are not required. The ZIP also contains README, changelog and file checksums. Do not mix its files into an older application folder. The app is unsigned and Windows may show a reputation prompt. Artifacts are retained for 90 days.
+Back up your database and documents before upgrading. Schema 12 upgrades to **schema 13**, with five business tables and an internal project UUID. A **.before-v1.15.0.sqlite3** safety copy is created before changes; it is never overwritten on retry. Existing projects, files, hidden-section preferences and section order are preserved. The regulatory tables remain unchanged. Older executables cannot open schema 13. For rollback, close the app, retain a separate copy of the new database/documents, replace the database with the pre-upgrade copy, and use the matching older executable; schema-13-only edits are not in that old snapshot. See the migration tests and schema inventory in review/launch-candidate/.
+
+PR #1 remains a draft for review; a downloadable review artifact is not a merged/published GitHub Release. Windows tests must pass before the review packaging job runs. Check its successful smoke/manifest verification steps and VALIDATION.md before using a build. Back up the database and the documents folder before upgrading. Older schema-11 migrations also retain their existing `.before-v1.12.0.sqlite3` safety copy. Use this version for schema-13 records.
+
+## Financial Controls
+
+Payment Applications tracks **Payable** and **Receivable** claims/invoices separately in each currency. Gross amount includes tax if applicable; retainage and released retainage are explicit amounts, not statutory rates. Net due = gross − withheld retainage + released retainage. Approve the application before recording payments. Partial payments are allowed, overpayment/nonfinite/negative amounts are rejected, and posted currency/direction changes are blocked. The register records amounts and dates; it never transfers money or stores bank/card details. Link a contract, actual receipt or supporting email evidence where useful. Approved unpaid due items appear on Dashboard/Timeline.
+
+**Receipts & Parts remains the source of budget actual costs. Payment applications and cash entries do not add the same expense again.** Reconcile invoices with the appropriate receipt. Cash Flow keeps currencies and payable/receivable directions separate; no exchange rates or artificial net total is calculated.
+
+Budget Forecasts adds a custom cost code and an estimate of **additional future cost outside existing commitments**. Forecast completion = actual receipts + remaining contract commitments + this additional uncommitted amount. Enter an explicit zero if appropriate. Until a forecast is entered, Cost Forecast says Not estimated. These are coordination estimates, not accounting statements or tax calculations.
+
+## Contractor Assignments
+
+Create a project assignment using a directory contact, contractor name or email. **Use contractor project number (optional)** reveals their own assigned reference; leave it off when email/contact is enough. Choosing a contact snapshots their company/name and email to preserve the assignment if the directory contact is later removed. It is not a portal login or an agency-generated identifier. Assignment Files can retain work instructions/agreements; Contracts still tracks the contract's own number and agreed scope/amount.
+
+## Email Evidence
+
+Create one entry per email or decision. Record sender, recipients, subject, email date, instructions, who captured it and the capture date. **More → How to capture an email** explains Windows + Shift + S, saved PNG/JPG, Outlook Save as .msg/.eml where available, and Print → Microsoft Print to PDF. Save the record, then **More → Paste screenshot** or attach original files through **Files**. Create a separate entry for a later reply when its sender/date differs; keep prior files rather than replacing originals.
+
+**More → Create follow-up task** carries the instruction and evidence reference into a draft task. Payment applications can also link the evidence record. Export the evidence list or the detailed evidence index as CSV/DOCX; the index includes retained filenames, dates, sizes and SHA-256 checksums. Screenshots are not OCR-scanned for secrets or proof of sender identity. Redact prohibited logins/passwords/payment details before capture. Ordinary signed/stamped PDFs remain permitted. Evidence is organizational, not a certified legal chain of custody.
+
+## Portable project handoffs
+
+1. Choose the office's current project and use **File → Export selected project package** (Ctrl+Shift+S), or **Project Handoff → Export project package**. Enter the preparer/recipient/note. Financial sections are **off by default**. Review the record counts, every included file, notes and recipient before saving .cpcpack.
+2. Share that file using USB or your organization's approved transfer method. Never share/edit a live SQLite file on a network/sync drive. Financial omission removes the structured cost tables, not prices/personal information embedded in notes, permits or files. No automatic redaction or access control is claimed; the package is not encrypted.
+3. The recipient installs the same app version, uses **File → Open project package** (Ctrl+O), Open editable copy (or the optional Windows file association), and reviews the package. The app validates hashes, schema/relationships and safe attachment paths, then opens an independent working copy. It never replaces the office database. A banner identifies the working copy; edits save locally. Recent working copies lets you reopen them.
+4. Export an updated .cpcpack to return edits. The received file is not rewritten automatically. **Compare package** shows current/incoming differences; cached baseline fingerprints identify potential conflicts when both sides changed. Unconfirmed baselines are labeled. There is no automatic merge or selected-row acceptance in this version: review the copy, continue from an explicitly chosen authoritative version, or make approved changes manually. Concurrent numeric record IDs can collide and require review.
+
+Project UUIDs survive backups and identify the project across computers. Packages include only the selected project's related rows, relevant contacts and retained files, preserving project hide/order preferences. They omit other projects, unfinished drafts, sessions and recovery snapshots. They are not whole-office backups. A full internal handoff can include financial sections explicitly. Images/files retain original bytes and integrity checksums; hashes are not digital signatures and do not authenticate a preparer. The office should designate one authoritative project version and archive dated packages. All recipients can see included content; role-restricted collaboration is not provided.
+
+Windows laptops work offline. There is no phone app, server, live email connection or cloud sync. Package limits: 2 GiB expanded, 10,000 members, 16 MiB manifest, 20,000 comparison differences. Preferences/window positions are local to a working folder. Baseline metadata is stored beside the database; keep the whole working folder or export a package when moving it. Database-only backup is still not a documents backup.
+
+See [launch readiness and Forma-inspired priorities](review/launch-candidate/LAUNCH-READINESS.md) for implemented features, market positioning and remaining release gaps. No claim of market exclusivity, BIM/design parity, legal compliance certification or full accounting capability is made.
+
+## Windows installer and logo
+
+The branded **ConstructionProjectCoordinator-1.15.0-Setup.exe** installs for the current Windows user without administrator rights. It adds a Start menu entry, an optional desktop shortcut and an uninstall entry in Windows Settings. The app, executable, installer and shortcuts use the original navy/gold building-and-checkmark logo. Run Setup and follow the wizard. Close the app before upgrading. Back up your database and documents first. Uninstall removes installed program files and shortcuts while leaving project data, documents and backups in the existing local data folder.
+
+Windows 10/11, 64-bit is required. This build is **unsigned**; logo/branding is not a verified Microsoft publisher identity. Windows may show an unknown-publisher/reputation warning. Code signing requires a publisher certificate and is not included. The portable ZIP remains available as an alternative.
+
+Developer build: install Inno Setup 6 on Windows; run `python scripts/build_branding.py`, build the executable using the icon/version/SVG flags in `.github/workflows/windows.yml`, run `python scripts/portable_build.py stage release`, then `python scripts/windows_installer.py build`. `verify` exercises silent installation, reinstall/upgrade, Start menu/PE icon/version, isolated native/offscreen launches, uninstall and project-data preservation. CI repeats the checks against the exact downloaded installer artifact. The original logo source is `cpc/assets/cpc-logo.svg`.
+
+## Rebates, proposals and section windows
+
+**Rebates** in the sidebar opens the existing Rebates & Incentives workspace. Use New rebate and type any kind in Type of rebate. If hidden, **Jump to → Show Rebates** restores it without changing other hidden sections. **Proposals** is a separate section for proposal names, references, contacts, scope/response, status, submission dates, deadlines, notes and supporting Files, with CSV/DOCX exports. Detailed proposal cost breakdowns remain in Bidding; no costs automatically alter budgets. Proposal records use the existing register and file tables; no schema migration.
+
+The workspace button below the theme button now uses the same button style and action wording. **Switch to separate windows** turns the mode on. Clicking a left-sidebar category opens or raises its own window, including clicking the currently selected category again; keyboard/sidebar navigation works too. The button then reads **Switch to fixed window**. Clicking it returns all sections to the main area, and future selections stay there. Closing an individual section returns it to the main area; selecting it again while the mode is on opens its window again. All windows share the main project selection. No additional Open section window click is required.
+
+## Optional permit contacts and workspace windows
+
+In **Regulatory & Permits → City & County**, select a configured permit and expand **City / County Contacts**. It starts collapsed. Use **New contact** to enter a name, optional department, phone/email and directory details, or **Link contact** to reuse someone. **Edit contact** updates shared directory details; department is specific to this permit. **Unlink selected** removes only the permit association. Export the panel as CSV/DOCX. Unfinished contact forms use Recovery & Data. Directory changes appear anywhere that contact is used.
+
+At the top, **Jump to** or **Ctrl+K** navigates visible sections and tabs, including nested permit tabs. Hidden sections stay in Hidden sections. Below the light/dark control, click **Switch to separate windows**, then click a section on the left. Each section has one live page; it can be minimized/maximized and edited independently while the main window stays available. Every window shares the main project selection, displayed in its title. Closing a section window docks it back. Click **Switch to fixed window** to return all sections to the original fixed workspace. The Jump to reset command also turns this mode off. Hiding a detached section returns its page to the main stack without deleting data.
+
+Only the mode preference is saved in appearance.ini. Windows reopen docked next launch; window positions are not persisted. This is an in-app desktop workspace, not multiple independent projects or app processes. Closing the main window docks/closes its section windows and uses the existing recovery snapshot flow.
+
+## Rebates & Incentives
+
+Select your project, then open **Rebates & Incentives** in the sidebar. If hidden, restore it from **Hidden sections**. Click **New rebate**, enter a **Rebate name**, and choose or type anything in **Type of rebate** (for example, solar, heat pump or utility equipment). Save, then use **Edit selected** to update it later. Each rebate can track its provider, estimated/approved/received amounts, status, deadlines, links, notes and supporting Files. Rebates do not automatically reduce the budget. Custom types stay with the saved record and appear in exports.
+
+## Section color coding
+
+Right-click a section in the sidebar or Hidden sections and choose **Section color**. Pick a preset or **Custom color…**. A narrow color marker identifies the section while keeping its text, selection and hide/restore eye readable in either theme. **No color** resets one section. **Use suggested colors for all sections** colors every category; **Clear all section colors** removes the markers.
+
+Colors stay with each section when dragged, hidden/restored, refreshed or switched between light/dark mode. They apply across projects in this local data folder and are saved in `appearance.ini`, alongside the theme. Database-only backup/restore does not include this file; copy it too when moving appearance preferences. Colors do not change records, reports, deadlines, schema, section order or visibility.
+
+## Regulatory & Permits (optional)
+
+Restore **Regulatory & Permits** from **Hidden sections**, then choose a project. The category is hidden by default and supports the existing drag/reorder and hide controls. All data is local coordination, not a compliance determination; verify with the agency.
+
+- **Project Profile:** choose one regulatory jurisdiction and Subject to CA Construction General Permit (Undecided/Yes/No/Not Applicable). No acreage classification is automatic.
+- **City & County:** set up a permit, then explicitly add the appropriate standard checklist/tracker. City and County stay separate. Changing jurisdiction/use/work/family asks for confirmation and preserves user items, checks and Files. Cycles, City SUB/permit relationships, manual fees, file warnings and revision guidance are provided. All unknown applicability remains editable Verify. **Person Responsible for Seal** selects a contact, with discipline/notes; it does not store a signature or certificate.
+- **Water Board:** set CGP to Yes, then record site coverage, WDID, risk assumptions and dates. Roles reuse Contacts; eAuthorization is flag/date only. Filings remain manual local records; setting Submitted records an action performed elsewhere and never contacts SMARTS.
+- **R-factor:** construction start means first earth disturbance, including vertical build; end means final stabilization. Generate calendar-year windows or enter manual boundaries. Open EPA only after confirmation, enter its results exactly, and mark recalculated after changes. Copy dates uses MM/DD/YYYY. R values are summed with Decimal and half-up rounding. Blank inputs are Incomplete; location/date changes make inputs Outdated. Feb 29, >365-day windows and leap-year Dec 31 endings need manual verification; no dates are silently changed. Ambiguous Feb 29-start anniversaries require manual boundaries. Optional R×K×LS has no risk thresholds. A waiver hint is not an eligibility decision.
+- **Filings:** COI Ready/Submitted requires a reason plus assigned LRP/DAR with eAuthorization Yes; DEP can prepare only. These blockers cannot be overridden. Other warnings require a typed reason to proceed and are logged. Use overall R only in a Not Ready draft Site COI. Annual periods use July 1–June 30 and September 1 due dates; marking one Submitted creates the next once, with Verify applicability.
+- **Shared tracking:** roles, document requests, inspections/corrections, source references, outstanding dates and weekly-inspection coordination flags. Waiting on Agency is never overdue. Site/CGP changes do not erase historical records.
+- **Reports:** per-list CSV/DOCX and the Reports tab provide complete compliance exports with sources, verified dates, raw R inputs and ambiguity flags. The printable project report includes compliance records; appropriately tagged records also appear in department exports. Legacy export layouts remain intact.
+
+The bundled official sources are dated snapshots. The retrieved R guide is February 2024 (different example from the requested 2020 guide); COI/annual guides are April 2026. Month-only revision dates are not assigned invented days. Source conflicts, unknowns and verification limits are documented in `review/phase45/` and VALIDATION.md. The app never calls EPA/SMARTS or submits anything.
+
+**Do not attach files containing logins, passwords or payment details; this app is not encrypted.** Ordinary signed/stamped permits/plans/PDFs are allowed. Never store portal credentials, security answers, digital signature/certificate files or eAuthorization forms/secrets. File guards cannot inspect all binary content; screen files yourself. A harmless assignment-like sentence such as “Password: do not put one in this form” is a known conservative false positive. A plain mention of “password” is allowed.
 
 ## Work Orders — job valuation and permit fee
 
@@ -65,20 +148,20 @@ The setting is remembered in `appearance.ini` beside the database, separately fo
 
 ## Fix for the Shiboken startup error
 
-If an older folder build reports `shiboken6\libshiboken does not exist`, use the new standalone 1.11.0 build above. The published 1.5.0 archive contains `_internal/shiboken6`, but the error occurs if that package folder is missing from the extracted copy. Do not create an empty libshiboken folder or install Python to work around it. The standalone build bundles its Qt/Shiboken runtime and extracts it automatically to a temporary directory when it starts.
+If an older folder build reports `shiboken6\libshiboken does not exist`, use the new standalone 1.12.1 review build above. The published 1.5.0 archive contains `_internal/shiboken6`, but the error occurs if that package folder is missing from the extracted copy. Do not create an empty libshiboken folder or install Python to work around it. The standalone build bundles its Qt/Shiboken runtime and extracts it automatically to a temporary directory when it starts.
 
-Close the old app, extract the new ZIP into a fresh folder and launch the new executable. Project data stays in the same local data directory. Version 1.11.0 adds schema 11 for work orders, job valuations and permit fees. Older databases get a pre-upgrade safety copy. All project features remain available.
+Close the old app, extract the new ZIP into a fresh folder and launch the new executable. Project data stays in the same local data directory. Version 1.12.1 uses schema 12 for regulatory coordination and retains work orders, job valuations and permit fees. Older databases get a pre-upgrade safety copy. All project features remain available.
 
 If a runtime cannot load, the app gives a clear pre-Qt startup message and records `startup-error.txt` under `%LOCALAPPDATA%/Construction Project Coordinator/`. It does not alter project records in that failure path.
 
-## Upgrade from 1.0.0 through 1.10.0
+## Upgrade from 1.0.0 through 1.11.0
 
 1. In the old app, use Backup & Restore to back up your database. Also copy its adjacent `documents` folder to your backup location. Close all old app instances.
 2. Extract the new build into a new application folder. Keep the old executable until you verify the upgrade.
-3. Launch version 1.11.0 from the same Windows account. It uses the same Local AppData location, preserves existing projects, contacts, tasks and approved document revisions, and adds the new tables and fields automatically. It creates a `.before-v1.11.0.sqlite3` safety copy before upgrading a v1–v10 database.
+3. Launch version 1.12.1 from the same Windows account. It uses the same Local AppData location, preserves existing projects, contacts, tasks and approved document revisions, and adds the new tables and fields automatically. It creates a `.before-v1.12.0.sqlite3` safety copy before upgrading a v1–v11 database.
 4. Existing work is not replaced with demonstration data. New sections begin empty for existing users. Fresh workspaces may load fictional examples at the welcome prompt.
 
-The upgrade is one way: the new schema is version 11. To roll back, close the new app and restore the matching pre-upgrade database before running an older app. Do not open the upgraded database with the old app. Version 1.11.0 can restore v1–v11 backups; older backups are upgraded in a temporary copy before replacing live records.
+The upgrade is one way: the new schema is version 12. To roll back, close the new app and restore the matching pre-upgrade database before running an older app. Do not open the upgraded database with the old app. Version 1.12.1 can restore v1–v12 backups; older backups are upgraded in a temporary copy before replacing live records.
 
 ## Project-specific scope and a simpler workspace
 
