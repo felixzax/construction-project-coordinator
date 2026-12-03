@@ -106,6 +106,16 @@ def test_full_financial_handoff_preserves_ledger_and_evidence(store,pid,tmp_path
   assert remote.all('payment_applications')[0]['evidence_id']==eid and m['financial_sections_included']
  finally:remote.db.close()
 
+def test_financial_omission_clears_generated_charge_references(store,pid,tmp_path):
+ from cpc.city_permits import CITY,metadata
+ rid=store.configure_city_permit(dict(project_id=pid,title='Fictional permit',jurisdiction_key=CITY,occupancy_type='Commercial',work_type='New Construction',permit_family='Building'))
+ fee=store.save('reg_manual_charges',dict(project_id=pid,register_id=rid,title='Fictional manual fee',amount='100'))
+ detail=store.city_details(rid);config=metadata(detail);config['generated_charges']={'example-fee':fee};store.save('reg_permit_details',{'details_json':json.dumps(config)},detail['id'])
+ out=tmp_path/'technical.cpcpack';export_project(store,pid,out);open_package(out,tmp_path/'technical-copy');copy=Store(tmp_path/'technical-copy'/'coordinator.sqlite3')
+ try:assert copy.all('reg_manual_charges')==[] and not metadata(copy.city_details(rid)).get('generated_charges')
+ finally:copy.db.close()
+ assert metadata(store.city_details(rid))['generated_charges']=={'example-fee':fee}
+
 def test_external_attachment_paths_rejected_before_any_file_lookup(store,pid,tmp_path,monkeypatch):
  eid=store.save('email_evidence',dict(project_id=pid,title='Evidence'));source=tmp_path/'proof.txt';source.write_text('Ordinary instructions mentioning password without a value')
  store.import_finance_files('email_evidence',eid,[source]);good=tmp_path/'good.cpcpack';bad=tmp_path/'bad.cpcpack';export_project(store,pid,good)

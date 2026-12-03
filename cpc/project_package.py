@@ -76,6 +76,8 @@ def export_project(store,pid,destination,include_financial=False,prepared_by='',
       rows=source.rows(f'SELECT * FROM "{table}" WHERE id=?',(rid,))
       if not rows:continue
       row=rows[0];check_values(row)
+      if table=='reg_permit_details' and not include_financial:
+       metadata=json.loads(row['details_json']);metadata.pop('generated_charges',None);row['details_json']=json.dumps(metadata)
       for fk in source.db.execute(f'PRAGMA foreign_key_list("{table}")'):
        if fk[2] in excluded:row[fk[3]]=None
       target.db.execute(f'INSERT INTO "{table}" ('+','.join('"'+k+'"' for k in row)+') VALUES('+','.join('?' for _ in row)+')',list(row.values()))
