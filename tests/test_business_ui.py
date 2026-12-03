@@ -61,3 +61,15 @@ def test_open_package_uses_new_workspace_and_trusted_executable(window,tmp_path,
  finally:copied.db.close()
  w.handoff_copies.selectRow(0);w.reopen_working_copy();assert len(launched)==2 and launched[1][1]['CPC_DATA_DIR']==launched[0][1]['CPC_DATA_DIR']
  assert w.store.all('projects')==before
+
+def test_handoff_preview_is_human_readable_and_names_original_files(window,tmp_path,monkeypatch):
+ from PySide6.QtWidgets import QDialog,QTextBrowser
+ w=window;pid=w.project_filter.currentData();eid=w.store.save('email_evidence',dict(project_id=pid,title='Scope approval'))
+ source=tmp_path/'original-approval.pdf';source.write_bytes(b'%PDF-1.4 fictional approved scope');w.store.import_finance_files('email_evidence',eid,[source])
+ manifest=export_project(w.store,pid,tmp_path/'preview.cpcpack',record_export=False)
+ def inspect(dialog):
+  text=dialog.findChild(QTextBrowser).toPlainText()
+  assert 'original-approval.pdf' in text and 'Scope approval' in text and 'Financial sections: Omitted' in text
+  assert 'record_fingerprints' not in text and 'database.sqlite3' not in text
+  dialog.accept();return dialog.result()
+ monkeypatch.setattr(QDialog,'exec',inspect);assert w.package_dialog(manifest)

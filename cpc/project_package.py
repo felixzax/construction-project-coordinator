@@ -84,7 +84,7 @@ def export_project(store,pid,destination,include_financial=False,prepared_by='',
       target.db.execute(f'INSERT INTO {table} ('+','.join(row)+') VALUES('+','.join('?' for _ in row)+')',list(row.values()))
     target.db.commit();target.db.execute('PRAGMA foreign_keys=ON')
     if target.db.execute('PRAGMA foreign_key_check').fetchone():raise ValueError('Project links are inconsistent')
-    files={}
+    files={};attachment_index=[]
     for table in table_names(target.db):
      for column in path_columns(target.db,table):
       for row in target.rows(f'SELECT id,"{column}" AS path FROM "{table}" WHERE "{column}"!=\'\' AND "{column}" IS NOT NULL'):
@@ -96,6 +96,12 @@ def export_project(store,pid,destination,include_financial=False,prepared_by='',
         saved=target.rows('SELECT sha256 FROM finance_files WHERE id=?',(row['id'],))[0]
         if saved['sha256']!=checksum:raise ValueError('A retained attachment changed outside the app')
        files[name]=path;target.db.execute(f'UPDATE "{table}" SET "{column}"=? WHERE id=?',(name,row['id']))
+       record=target.rows(f'SELECT * FROM "{table}" WHERE id=?',(row['id'],))[0];filename=record.get('original_name') or record.get('attachment_name') or path.name;record_name=record.get('title','')
+       if table=='finance_files':
+        owner,owner_id=target.attachment_owner(record);parent=target.attachment_parent(owner,owner_id);record_name=parent.get('title',parent.get('name',''))
+       if table=='versions':
+        parent=target.rows('SELECT title FROM documents WHERE id=?',(record['document_id'],))[0];record_name=parent['title']+' — revision '+record['revision'];filename=record_name+path.suffix.lower()
+       attachment_index.append(dict(table=table,record_id=row['id'],record_name=record_name,filename=filename,package_path=name))
     target.db.commit();portable=folder/'database.sqlite3';target.backup(portable)
     counts={t:target.db.execute(f'SELECT COUNT(*) FROM "{t}"').fetchone()[0] for t in table_names(target.db)}
     fingerprints={t:{str(r['id']):fingerprint(r) for r in target.rows(f'SELECT * FROM "{t}"')} for t in [*FIELDS,'versions']}
@@ -108,7 +114,7 @@ def export_project(store,pid,destination,include_financial=False,prepared_by='',
   baseline={}
   if (store.path.parent/'handoff-origin.json').is_file():baseline=json.loads((store.path.parent/'handoff-origin.json').read_text())
   baseline_records={t:rows for t,rows in baseline.get('record_fingerprints',{}).items() if t not in excluded}
-  manifest.update(record_fingerprints=fingerprints,baseline_package_id=baseline.get('package_id',''),baseline_fingerprints=baseline_records)
+  manifest.update(record_fingerprints=fingerprints,baseline_package_id=baseline.get('package_id',''),baseline_fingerprints=baseline_records,attachment_index=attachment_index)
   serialized=json.dumps(manifest,indent=2)
   if len(serialized.encode())>MAX_MANIFEST_BYTES:raise ValueError('Package manifest exceeds 16 MiB; split the project handoff')
   if sum(v['bytes'] for v in manifest['files'].values())>MAX_BYTES:raise ValueError('Package exceeds the 2 GiB limit')
@@ -146,6 +152,8 @@ def inspect_package(path):
   for key in ('project_name','created','prepared_by','recipient','notes','parent_id'):
    if not isinstance(m.get(key),str):raise ValueError('Invalid package metadata')
   if type(m.get('financial_sections_included')) is not bool:raise ValueError('Invalid sharing scope')
+  index=m.get('attachment_index',[])
+  if not isinstance(index,list) or any(not isinstance(item,dict) or any(not isinstance(item.get(key),str) for key in ('table','record_name','filename','package_path')) or item.get('package_path') not in m['files'] or item.get('package_path')=='database.sqlite3' for item in index):raise ValueError('Invalid document index')
   for key in ('record_fingerprints','baseline_fingerprints'):
    values=m.get(key,{})
    if not isinstance(values,dict) or any(not isinstance(records,dict) or any(not isinstance(value,str) or not re.fullmatch('[0-9a-f]{64}',value) for value in records.values()) for records in values.values()):raise ValueError('Invalid record fingerprints')

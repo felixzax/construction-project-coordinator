@@ -66,6 +66,7 @@ def test_project_package_isolates_office_and_omits_financials_by_default(store,p
  store.import_finance_files('email_evidence',eid,[source]);store.set_hidden_sections(pid,['Meetings']);store.set_section_order(pid,'sidebar',['Tasks','Email Evidence','Projects'])
  original=store.all('projects');path=tmp_path/'review.cpcpack';m=export_project(store,pid,path,record_export=False)
  assert m['record_counts']['projects']==1 and not m['financial_sections_included']
+ assert any(item['filename']=='ordinary-signed-permit.pdf' for item in m['attachment_index'])
  assert m['record_counts']['budgets']==0 and m['record_counts']['payment_applications']==0
  assert store.all('projects')==original and store.rows('SELECT id FROM payment_applications WHERE id=?',(iid,))
  open_package(path,tmp_path/'laptop');copy=Store(tmp_path/'laptop'/'coordinator.sqlite3')

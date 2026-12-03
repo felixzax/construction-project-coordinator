@@ -159,7 +159,22 @@ class BusinessUI:
    if form.exec():self.refresh()
   self.guard(action)
  def package_dialog(self,manifest,extra=''):
-  dlg=QDialog(self);dlg.setWindowTitle('Review project package');dlg.resize(820,650);layout=QVBoxLayout(dlg);text=QTextBrowser();text.setPlainText(json.dumps(manifest,indent=2,ensure_ascii=False)+'\n\n'+extra+'\n\nNot encrypted. All included records and files are visible to the recipient. Hashes do not verify sender identity. Review notes, email images and documents for private material. No automatic merge.');layout.addWidget(text);buttons=QDialogButtonBox(QDialogButtonBox.Ok|QDialogButtonBox.Cancel);buttons.accepted.connect(dlg.accept);buttons.rejected.connect(dlg.reject);layout.addWidget(buttons);return bool(dlg.exec())
+  lines=['Project: '+manifest['project_name'],'Prepared by: '+(manifest['prepared_by'] or 'Not entered')+' (not authenticated)','Recipient: '+(manifest['recipient'] or 'Not entered'),'Package created: '+manifest['created'],'Package reference: '+manifest['package_id'],'Financial sections: '+('Included' if manifest['financial_sections_included'] else 'Omitted'),'Notes: '+(manifest['notes'] or 'None'),'','Included project records:']
+  labels={'versions':'Document revisions','finance_files':'Retained file references','work_packages':'Trade coordination','payment_entries':'Recorded payments','budget_forecasts':'Budget forecasts'}
+  for table,count in manifest['record_counts'].items():
+   if count and table not in ('app_session','form_drafts') and not table.startswith('reg_'):lines.append('  '+labels.get(table,table.replace('_',' ').title())+': '+str(count))
+  regulatory=sum(count for table,count in manifest['record_counts'].items() if table.startswith('reg_'))
+  if regulatory:lines.append('  Permit / compliance tracking records: '+str(regulatory))
+  lines+=['','Included documents:']
+  index=manifest.get('attachment_index',[])
+  if index:
+   for item in index:
+    size=manifest['files'][item['package_path']]['bytes'];lines.append('  '+item['filename']+' — '+item['record_name']+' ('+str(size)+' bytes)')
+  else:
+   lines.extend('  '+name+' ('+str(meta['bytes'])+' bytes)' for name,meta in manifest['files'].items() if name!='database.sqlite3')
+  if len(manifest['files'])==1:lines.append('  No retained document files')
+  lines+=['',extra,'','Not encrypted. All included records and files are visible to the recipient. Check notes, images and documents for private material. Checksums do not verify sender identity. No automatic merge.']
+  dlg=QDialog(self);dlg.setWindowTitle('Review project package');dlg.resize(820,650);layout=QVBoxLayout(dlg);text=QTextBrowser();text.setPlainText('\n'.join(lines));layout.addWidget(text);buttons=QDialogButtonBox(QDialogButtonBox.Ok|QDialogButtonBox.Cancel);buttons.accepted.connect(dlg.accept);buttons.rejected.connect(dlg.reject);layout.addWidget(buttons);return bool(dlg.exec())
  def choose_package(self):return QFileDialog.getOpenFileName(self,'Choose a project handoff','','Project handoff (*.cpcpack)')[0]
  def export_project_package(self):
   from .ui import Form
