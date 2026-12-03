@@ -25,7 +25,7 @@ jobs:
         run: python -m pytest -v --junitxml=test-results.xml
         env:
           QT_QPA_PLATFORM: offscreen
-      - uses: actions/upload-artifact@v7.0.2
+      - uses: actions/upload-artifact@v6.0.0
         if: always()
         with:
           name: Windows-test-results
@@ -52,7 +52,7 @@ jobs:
         run: python scripts/portable_build.py stage release
       - name: Verify ZIP extraction in isolated directory
         run: python scripts/portable_build.py zip-check release
-      - uses: actions/upload-artifact@v7.0.2
+      - uses: actions/upload-artifact@v6.0.0
         id: application
         with:
           name: ConstructionProjectCoordinator-1.14.0-Windows
@@ -62,7 +62,7 @@ jobs:
       - name: Download exact published artifact
         id: download
         continue-on-error: true
-        uses: actions/download-artifact@v8.0.2
+        uses: actions/download-artifact@v7.0.0
         with:
           github-token: ${{ github.token }}
           artifact-ids: ${{ steps.application.outputs.artifact-id }}
@@ -75,7 +75,7 @@ jobs:
         if: steps.download.outcome == 'failure'
         id: download_retry
         continue-on-error: true
-        uses: actions/download-artifact@v8.0.2
+        uses: actions/download-artifact@v7.0.0
         with:
           github-token: ${{ github.token }}
           artifact-ids: ${{ steps.application.outputs.artifact-id }}
@@ -86,7 +86,7 @@ jobs:
         run: Start-Sleep -Seconds 20
       - name: Final exact artifact download attempt
         if: steps.download_retry.outcome == 'failure'
-        uses: actions/download-artifact@v8.0.2
+        uses: actions/download-artifact@v7.0.0
         with:
           github-token: ${{ github.token }}
           artifact-ids: ${{ steps.application.outputs.artifact-id }}
@@ -94,7 +94,7 @@ jobs:
           merge-multiple: true
       - name: Verify downloaded artifact without Python or Qt paths
         run: python scripts/portable_build.py verify downloaded-artifact
-      - uses: actions/upload-artifact@v7.0.2
+      - uses: actions/upload-artifact@v6.0.0
         if: always()
         with:
           name: test-results
@@ -121,25 +121,27 @@ jobs:
         run: python scripts/portable_build.py zip-check release
       - name: Smoke test executable with isolated Python and Qt paths
         run: python scripts/portable_build.py verify release
-      - uses: actions/upload-artifact@v7.0.2
-        id: review-artifact
+      - name: Compile per-user Windows installer
+        run: python scripts/windows_installer.py build
+      - name: Verify install, upgrade, native launch, uninstall and data preservation
+        run: python scripts/windows_installer.py verify
+      - name: Create installer checksums
+        run: python scripts/windows_installer.py manifest
+      - uses: actions/upload-artifact@v6.0.0
         with:
           name: ConstructionProjectCoordinator-1.14.0-Windows-review
           path: release/*
           retention-days: 90
           if-no-files-found: error
-      - uses: actions/download-artifact@v8.0.2
+      - uses: actions/upload-artifact@v6.0.0
         with:
-          github-token: ${{ github.token }}
-          name: ConstructionProjectCoordinator-1.14.0-Windows-review
-          path: downloaded-review
-          merge-multiple: true
-      - name: Verify the exact downloadable artifact
-        run: python scripts/portable_build.py verify downloaded-review
+          name: ConstructionProjectCoordinator-1.14.0-Windows-installer
+          path: installer-output/*
+          retention-days: 90
+          if-no-files-found: error
 
-  installer-build:
+  verify-downloads:
     needs: review-build
-    if: github.event_name == 'push' && github.ref == 'refs/heads/feature/regulatory-phase-2'
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v7.0.1
@@ -148,26 +150,16 @@ jobs:
           python-version: '3.12'
           cache: pip
       - run: python -m pip install -r requirements-dev.txt
-      - uses: actions/download-artifact@v8.0.2
+      - name: Allow completed artifact metadata to propagate
+        run: Start-Sleep -Seconds 20
+      - uses: actions/download-artifact@v7.0.0
         with:
           github-token: ${{ github.token }}
           name: ConstructionProjectCoordinator-1.14.0-Windows-review
-          path: release
-      - name: Generate logo, icons and wizard artwork
-        run: python scripts/build_branding.py
-      - name: Compile per-user Windows installer
-        run: python scripts/windows_installer.py build
-      - name: Verify install, upgrade, native launch, uninstall and data preservation
-        run: python scripts/windows_installer.py verify
-      - name: Create installer checksums
-        run: python scripts/windows_installer.py manifest
-      - uses: actions/upload-artifact@v7.0.2
-        with:
-          name: ConstructionProjectCoordinator-1.14.0-Windows-installer
-          path: installer-output/*
-          retention-days: 90
-          if-no-files-found: error
-      - uses: actions/download-artifact@v8.0.2
+          path: downloaded-review
+      - name: Verify exact downloaded portable package
+        run: python scripts/portable_build.py verify downloaded-review
+      - uses: actions/download-artifact@v7.0.0
         with:
           github-token: ${{ github.token }}
           name: ConstructionProjectCoordinator-1.14.0-Windows-installer
