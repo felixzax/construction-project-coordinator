@@ -9,7 +9,7 @@ from .section_list import SectionList
 from .navigation import normalized_order
 
 HIDDEN='Hidden sections'
-def label(title):return 'Plans & CAD' if title=='Documents' else 'Receipts & Parts' if title=='Receipts' else title
+def label(title):return 'Plans & CAD' if title=='Documents' else 'Receipts & Parts' if title=='Receipts' else 'Rebates' if title=='Rebates & Incentives' else title
 
 def eye_rect(rect):return QRect(rect.right()-31,rect.top()+(rect.height()-26)//2,27,26)
 def paint_eye(painter,rect,restore=False):
@@ -126,6 +126,7 @@ class SidebarUI(SectionColorsUI):
   for i in range(self.nav.count()):
    item=self.nav.item(i);title=item.data(Qt.UserRole);item.setHidden(title in hidden)
    if title==HIDDEN:item.setText(f'Hidden sections ({len(hidden)})')
+   else:item.setText(label(title))
   if selected in hidden or selected not in self.navigation:selected=next(s for s in order if s not in hidden)
   item=self.nav_item(selected);self.nav.setCurrentItem(item);self.nav.blockSignals(False);self.current=selected;self.stack.setCurrentIndex(self.navigation.index(selected));self.nav.verticalScrollBar().setValue(scroll)
   context='project:'+str(self.project_filter.currentData()) if self.project_filter.currentData() else 'all'

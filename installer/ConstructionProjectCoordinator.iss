@@ -1,0 +1,42 @@
+#ifndef AppVersion
+ #define AppVersion "1.14.0"
+#endif
+#define AppName "Construction Project Coordinator"
+[Setup]
+AppId={{873BB6AD-03A1-43DC-A51B-A42AF048BC99}
+AppName={#AppName}
+AppVersion={#AppVersion}
+AppPublisher={#AppName}
+DefaultDirName={localappdata}\Programs\ConstructionProjectCoordinator
+DefaultGroupName={#AppName}
+PrivilegesRequired=lowest
+ArchitecturesAllowed=x64compatible
+ArchitecturesInstallIn64BitMode=x64compatible
+MinVersion=10.0
+DisableProgramGroupPage=yes
+WizardStyle=modern
+SetupIconFile=..\build\branding\app.ico
+UninstallDisplayIcon={app}\ConstructionProjectCoordinator.exe
+WizardImageFile=..\build\branding\wizard.bmp
+WizardSmallImageFile=..\build\branding\wizard-small.bmp
+OutputDir=..\installer-output
+OutputBaseFilename=ConstructionProjectCoordinator-{#AppVersion}-Setup
+Compression=lzma2
+SolidCompression=yes
+CloseApplications=yes
+RestartApplications=no
+UninstallDisplayName={#AppName}
+[Tasks]
+Name: "desktopicon"; Description: "Create a &desktop shortcut"; GroupDescription: "Shortcuts:"; Flags: unchecked
+[Files]
+Source: "..\release\ConstructionProjectCoordinator.exe"; DestDir: "{app}"; Flags: ignoreversion
+Source: "..\release\README.md"; DestDir: "{app}"; Flags: ignoreversion
+Source: "..\release\CHANGELOG.md"; DestDir: "{app}"; Flags: ignoreversion
+Source: "..\release\SHA256SUMS.json"; DestDir: "{app}"; Flags: ignoreversion
+[Icons]
+Name: "{userprograms}\{#AppName}"; Filename: "{app}\ConstructionProjectCoordinator.exe"; AppUserModelID: "ConstructionProjectCoordinator.Desktop"
+Name: "{userdesktop}\{#AppName}"; Filename: "{app}\ConstructionProjectCoordinator.exe"; Tasks: desktopicon; AppUserModelID: "ConstructionProjectCoordinator.Desktop"
+[Run]
+Filename: "{app}\ConstructionProjectCoordinator.exe"; Description: "Launch {#AppName}"; Flags: nowait postinstall skipifsilent
+; Project data is stored by the app outside {app}. No UninstallDelete entries:
+; uninstall removes installed binaries/shortcuts, never project data or backups.

@@ -116,6 +116,8 @@ class Form(QDialog):
 class BaseWindow(QMainWindow):
  def __init__(self,store):
   super().__init__(); self.store=store; self.setWindowTitle(f'Construction Project Coordinator · {VERSION}'); self.resize(1280,800); self.tables={}; self.data={}; self.current='Dashboard'
+  from .branding import application_icon
+  self.setWindowIcon(application_icon())
   root=QWidget(); self.setCentralWidget(root); outer=QHBoxLayout(root)
   self.nav=SectionList(); self.nav.setFixedWidth(210); self.navigation=NAVIGATION; self.nav.addItems(NAVIGATION); self.nav.item(NAVIGATION.index('Documents')).setText('Plans & CAD'); self.nav.item(NAVIGATION.index('Receipts')).setText('Receipts & Parts'); outer.addWidget(self.nav)
   for i,title in enumerate(self.navigation):self.nav.item(i).setData(Qt.UserRole,title)
@@ -306,6 +308,11 @@ class Window(WorkspaceWindowsUI,WaterUI,ComplianceUI,AgencyContactsUI,CityPermit
 
 def main():
  app=QApplication(sys.argv); app.setOrganizationName('Construction Project Coordinator'); app.setApplicationName('Construction Project Coordinator'); app.setStyle('Fusion')
+ from .branding import application_icon
+ app.setWindowIcon(application_icon())
+ if sys.platform=='win32':
+  import ctypes
+  ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID('ConstructionProjectCoordinator.Desktop')
  path=Path(os.environ.get('CPC_DATA_DIR') or QStandardPaths.writableLocation(QStandardPaths.AppLocalDataLocation))/'coordinator.sqlite3'
  apply_theme(app,saved_theme(settings_for(path.parent)))
  lock=QLockFile(str(path)+'.lock'); path.parent.mkdir(parents=True,exist_ok=True); lock.setStaleLockTime(0)

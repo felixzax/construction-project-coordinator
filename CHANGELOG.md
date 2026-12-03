@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.14.0 — 2026-12-03 (review build)
+
+- Added an original app logo, Windows icon/version resources, branded per-user Inno Setup installer, Start menu and optional desktop shortcut, and uninstall support preserving local project data. The build remains unsigned.
+- Added Proposals with CRUD, files, status/deadline tracking and CSV/DOCX exports using existing register storage. Made Rebates easier to find, including a Show Rebates shortcut when hidden.
+- Sidebar selections now open section windows automatically when enabled. Replaced the workspace checkbox with a theme-matching switch button; fixed mode keeps all sections in the main area.
+- Updated GitHub actions to verified Node.js 24 releases; added install/upgrade/launch/uninstall checks and exact-downloaded-installer verification.
+
 ## 1.13.0 — 2026-12-03 (review build)
 
 - Added optional collapsed City / County Contacts per permit, with directory names, department, phone/email, editing, unlinking, CSV/DOCX exports and recoverable forms. No schema change.

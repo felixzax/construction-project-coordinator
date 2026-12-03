@@ -89,7 +89,7 @@ def test_jump_menu_order_visibility_nested_tabs_and_mode_persistence(window,stor
  w.separate_windows.setChecked(True);w.close();second=Window(store)
  try:
   assert second.separate_windows.isChecked() and not second.section_windows
-  second.separate_windows.setChecked(False);assert second.separate_windows.text()=='Separate windows: Off'
+  second.separate_windows.setChecked(False);assert second.separate_windows.text()=='Switch to separate windows'
  finally:second.close()
 
 def test_agency_contact_draft_resumes_for_original_permit(window,store,monkeypatch):

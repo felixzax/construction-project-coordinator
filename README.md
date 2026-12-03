@@ -1,4 +1,4 @@
-# Construction Project Coordinator 1.13.0
+# Construction Project Coordinator 1.14.0
 
 A local Windows desktop workspace for construction and property development coordination, consultant disciplines, drawing registers, meetings and detailed bid estimates. Python 3.12, PySide6 and SQLite. No cloud subscription, email connection or account is required to use the app.
 
@@ -10,11 +10,25 @@ GitHub may require sign-in. Extract the ZIP into a fresh folder and run `Constru
 
 PR #1 remains a draft for review; a downloadable review artifact is not a merged/published GitHub Release. Windows tests must pass before the review packaging job runs. Check its successful smoke/manifest verification steps and VALIDATION.md before using a build. Back up the database and the documents folder before upgrading. Opening schema 11 creates a `.before-v1.12.0.sqlite3` safety copy; schema remains 12 for the regulatory features. Do not open a schema-12 database with an older executable.
 
+## Windows installer and logo
+
+The branded **ConstructionProjectCoordinator-1.14.0-Setup.exe** installs for the current Windows user without administrator rights. It adds a Start menu entry, an optional desktop shortcut and an uninstall entry in Windows Settings. The app, executable, installer and shortcuts use the original navy/gold building-and-checkmark logo. Run Setup and follow the wizard. Close the app before upgrading. Back up your database and documents first. Uninstall removes installed program files and shortcuts while leaving project data, documents and backups in the existing local data folder.
+
+Windows 10/11, 64-bit is required. This build is **unsigned**; logo/branding is not a verified Microsoft publisher identity. Windows may show an unknown-publisher/reputation warning. Code signing requires a publisher certificate and is not included. The portable ZIP remains available as an alternative.
+
+Developer build: install Inno Setup 6 on Windows; run `python scripts/build_branding.py`, build the executable using the icon/version/SVG flags in `.github/workflows/windows.yml`, run `python scripts/portable_build.py stage release`, then `python scripts/windows_installer.py build`. `verify` exercises silent installation, reinstall/upgrade, Start menu/PE icon/version, isolated native/offscreen launches, uninstall and project-data preservation. CI repeats the checks against the exact downloaded installer artifact. The original logo source is `cpc/assets/cpc-logo.svg`.
+
+## Rebates, proposals and section windows
+
+**Rebates** in the sidebar opens the existing Rebates & Incentives workspace. Use New rebate and type any kind in Type of rebate. If hidden, **Jump to → Show Rebates** restores it without changing other hidden sections. **Proposals** is a separate section for proposal names, references, contacts, scope/response, status, submission dates, deadlines, notes and supporting Files, with CSV/DOCX exports. Detailed proposal cost breakdowns remain in Bidding; no costs automatically alter budgets. Proposal records use the existing register and file tables; no schema migration.
+
+The workspace button below the theme button now uses the same button style and action wording. **Switch to separate windows** turns the mode on. Clicking a left-sidebar category opens or raises its own window, including clicking the currently selected category again; keyboard/sidebar navigation works too. The button then reads **Switch to fixed window**. Clicking it returns all sections to the main area, and future selections stay there. Closing an individual section returns it to the main area; selecting it again while the mode is on opens its window again. All windows share the main project selection. No additional Open section window click is required.
+
 ## Optional permit contacts and workspace windows
 
 In **Regulatory & Permits → City & County**, select a configured permit and expand **City / County Contacts**. It starts collapsed. Use **New contact** to enter a name, optional department, phone/email and directory details, or **Link contact** to reuse someone. **Edit contact** updates shared directory details; department is specific to this permit. **Unlink selected** removes only the permit association. Export the panel as CSV/DOCX. Unfinished contact forms use Recovery & Data. Directory changes appear anywhere that contact is used.
 
-At the top, **Jump to** or **Ctrl+K** navigates visible sections and tabs, including nested permit tabs. Hidden sections stay in Hidden sections. Below the light/dark control, turn **Separate windows: On**, choose a section and click **Open section window**. Each section has one live page; it can be minimized/maximized and edited independently while the main window stays available. Every window shares the main project selection, displayed in its title. Closing a section window docks it back. Turn the switch **Off** to return all sections to the original fixed workspace. The Jump to reset command also turns this mode off. Hiding a detached section returns its page to the main stack without deleting data.
+At the top, **Jump to** or **Ctrl+K** navigates visible sections and tabs, including nested permit tabs. Hidden sections stay in Hidden sections. Below the light/dark control, click **Switch to separate windows**, then click a section on the left. Each section has one live page; it can be minimized/maximized and edited independently while the main window stays available. Every window shares the main project selection, displayed in its title. Closing a section window docks it back. Click **Switch to fixed window** to return all sections to the original fixed workspace. The Jump to reset command also turns this mode off. Hiding a detached section returns its page to the main stack without deleting data.
 
 Only the mode preference is saved in appearance.ini. Windows reopen docked next launch; window positions are not persisted. This is an in-app desktop workspace, not multiple independent projects or app processes. Closing the main window docks/closes its section windows and uses the existing recovery snapshot flow.
 

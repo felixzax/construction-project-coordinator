@@ -7,7 +7,7 @@ DISCIPLINES = ['General', 'Architecture', 'Structural Engineering', 'Civil Engin
                'Geotechnical Engineering', 'Electrical', 'Plumbing', 'Mechanical / HVAC',
                'Fire Protection', 'Site Work', 'Landscape', 'Interiors', 'Roofing',
                'Concrete', 'Masonry', 'Steel', 'Demolition', 'Utilities']
-REGISTER_TYPES = ['RFI', 'Submittal', 'Permit', 'Inspection', 'Punch Item', 'Change Request']
+REGISTER_TYPES = ['RFI', 'Submittal', 'Permit', 'Inspection', 'Punch Item', 'Change Request', 'Proposal']
 NEW_FIELDS = {
  'work_packages': ['project_id','title','discipline','building_area','contact_id','status','deadline','scope','requirements','notes'],
  'meetings': ['project_id','title','meeting_type','meeting_date','start_time','location','contact_id','attendees','agenda','minutes','decisions','status'],

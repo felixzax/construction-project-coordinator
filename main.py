@@ -20,6 +20,8 @@ def smoke_test():
             from cpc import __version__
             if not window.windowTitle().endswith(__version__):
                 raise RuntimeError('Displayed version does not match package version')
+            if window.windowIcon().isNull():
+                raise RuntimeError('Application branding icon is missing')
             window.set_section_color('Tasks','#60a5fa')
             if window.nav_item('Tasks').data(COLOR_ROLE)!='#60a5fa':
                 raise RuntimeError('Section color persistence smoke check failed')

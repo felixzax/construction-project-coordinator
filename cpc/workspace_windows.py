@@ -1,7 +1,7 @@
 """One live page per section, optionally hosted in an owned desktop window."""
 from PySide6.QtCore import Qt
 from PySide6.QtGui import QAction,QKeySequence
-from PySide6.QtWidgets import QDialog,QVBoxLayout,QLabel,QPushButton,QToolButton,QMenu,QCheckBox,QWidget,QTabWidget
+from PySide6.QtWidgets import QDialog,QVBoxLayout,QLabel,QPushButton,QToolButton,QMenu,QWidget,QTabWidget
 from .sidebar import label
 
 class SectionWindow(QDialog):
@@ -19,21 +19,28 @@ class WorkspaceWindowsUI:
   self.jump_button=QToolButton(self);self.jump_button.setText('Jump to');self.jump_button.setPopupMode(QToolButton.InstantPopup)
   self.jump_menu=QMenu(self.jump_button);self.jump_menu.aboutToShow.connect(self.populate_jump_menu);self.jump_button.setMenu(self.jump_menu)
   self.project_controls.insertWidget(self.project_controls.indexOf(self.sections_button),self.jump_button)
-  self.open_window_button=QToolButton(self);self.open_window_button.setText('Open section window');self.open_window_button.clicked.connect(lambda:self.detach_section(self.current));self.project_controls.insertWidget(self.project_controls.indexOf(self.jump_button)+1,self.open_window_button)
+  self.open_window_button=QToolButton(self);self.open_window_button.setText('Open section window');self.open_window_button.clicked.connect(lambda:self.detach_section(self.current));self.open_window_button.hide()
   self.project_controls.removeWidget(self.theme_button);controls=QVBoxLayout();controls.addWidget(self.theme_button)
-  self.separate_windows=QCheckBox('Separate windows: Off');self.separate_windows.setToolTip('Enable to open sections in separate windows. Turning off returns every section to the fixed workspace. All windows share the selected project.');controls.addWidget(self.separate_windows);self.project_controls.addLayout(controls)
+  self.separate_windows=QToolButton(self);self.separate_windows.setCheckable(True);self.separate_windows.setToolButtonStyle(self.theme_button.toolButtonStyle());controls.addWidget(self.separate_windows);self.project_controls.addLayout(controls)
   self.separate_windows.toggled.connect(self.set_separate_windows)
   self.workspace_ready=True
+  self.nav.itemClicked.connect(lambda item:self.detach_section(item.data(Qt.UserRole)) if self.separate_windows.isChecked() else None)
   enabled=self.appearance_settings.value('workspace/separate_windows',False,type=bool);self.separate_windows.setChecked(enabled);self.set_separate_windows(enabled)
   self.jump_action=QAction('Jump to section / tab',self);self.jump_action.setShortcut(QKeySequence('Ctrl+K'));self.jump_action.triggered.connect(self.show_jump_menu);self.addAction(self.jump_action)
  def set_separate_windows(self,enabled):
-  self.separate_windows.setText('Separate windows: '+('On' if enabled else 'Off'));self.open_window_button.setEnabled(enabled)
+  self.separate_windows.setText('Switch to fixed window' if enabled else 'Switch to separate windows');self.open_window_button.setEnabled(enabled)
+  self.separate_windows.setToolTip('Current workspace: '+('separate windows; click a sidebar section to open its window.' if enabled else 'fixed window; sections stay in the main area.')+' All windows share the selected project.')
   self.appearance_settings.setValue('workspace/separate_windows',bool(enabled));self.appearance_settings.sync()
   if not enabled:self.reset_workspace()
+ def change_page(self,index):
+  super().change_page(index)
+  if self.workspace_ready and self.separate_windows.isChecked() and index>=0:self.detach_section(self.current)
  def populate_jump_menu(self):
   self.jump_menu.clear()
   for submenu in getattr(self,'jump_submenus',[]):submenu.deleteLater()
   self.jump_submenus=[]
+  for title in ('Rebates & Incentives','Proposals'):
+   if self.nav_item(title).isHidden():self.jump_menu.addAction('Show '+label(title),lambda checked=False,t=title:self.reveal_section(t))
   for i in range(self.nav.count()):
    item=self.nav.item(i)
    if item.isHidden():continue
@@ -55,6 +62,8 @@ class WorkspaceWindowsUI:
    self.jump_menu.addSeparator();self.jump_menu.addAction('Return all sections to fixed window',lambda:self.separate_windows.setChecked(False))
  def show_jump_menu(self):
   self.populate_jump_menu();self.jump_menu.popup(self.jump_button.mapToGlobal(self.jump_button.rect().bottomLeft()))
+ def reveal_section(self,title):
+  self.restore_sidebar_section(title);self.jump_section(title)
  def jump_section(self,title):
   self.navigate(title)
   if title in self.section_windows:self.section_windows[title]['window'].showNormal();self.section_windows[title]['window'].raise_();self.section_windows[title]['window'].activateWindow()

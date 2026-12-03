@@ -19,7 +19,7 @@ DISCIPLINE_PAGES={
  'Site & Civil':['Civil Engineering','Site Work','Landscape','Utilities'],
  'Other Trades':['General','Interiors','Roofing','Concrete','Masonry','Steel','Demolition'],
 }
-REGISTER_PAGES={'RFIs':'RFI','Submittals':'Submittal','Permits':'Permit','Inspections':'Inspection','Punch & Changes':None}
+REGISTER_PAGES={'Proposals':'Proposal','RFIs':'RFI','Submittals':'Submittal','Permits':'Permit','Inspections':'Inspection','Punch & Changes':None}
 NAVIGATION=['Dashboard','Projects','Hidden sections','Project Profile','Scope & Systems','Custom Information','Rebates & Incentives','Corrections','Violations','Tasks',*DISCIPLINE_PAGES,'Meetings','Contacts','Communications','Documents',*REGISTER_PAGES,'Bidding','Work Orders','Contracts','Change Orders','Approvals','Budgets','Receipts','Timeline','Search','Backup & Restore','Recovery & Data','Regulatory & Permits']
 
 STATUS_CHOICES=STATUSES
@@ -61,6 +61,7 @@ class DevelopmentUI:
   page=QWidget(); layout=QVBoxLayout(page); heading=QLabel(title); heading.setObjectName('heading'); layout.addWidget(heading)
   descriptions={
    'Meetings':'Schedule meetings, record attendees, agenda, minutes and decisions. Convert meeting actions into assigned tasks.',
+   'Proposals':'Track proposal names, references, responsible contacts, statuses, submission dates, deadlines, scope/response and notes. Attach proposal files and revisions through Files; detailed pricing stays in Bidding.',
    'Bidding':'Select a trade package, add bidder estimates, then enter detailed cost items. Compare scope, exclusions and totals in each currency.',
   }
   text=descriptions.get(title,'Track discipline scope, consultant, area, outstanding requirements and deadlines.' if title in DISCIPLINE_PAGES else 'Track references, responsible contacts, deadlines, responses and approval status.')
